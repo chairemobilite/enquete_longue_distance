@@ -1,0 +1,21 @@
+survey_folder_path: ../../../survey
+
+survey_definition:
+    # The files you edit: excel or csv. The other format is written from it.
+    source: excel
+    excel_file_path: ../../../survey/references/enquete_longue_distance.xlsx
+    csv_folder_path: ../../../survey/references/enquete_longue_distance_csv
+
+enabled_scripts:
+    generate_excel: false
+    generate_section_configs: false
+    generate_sections: true
+    generate_widgets_configs: true
+    generate_widgets: true
+    generate_conditionals: true
+    generate_choices: true
+    generate_input_range: true
+    generate_labels: true
+    generate_UI_tests: true
+    generate_questionnaire_list: true
+    generate_questionnaire_dictionary: true

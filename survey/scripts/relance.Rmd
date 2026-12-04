@@ -1,0 +1,88 @@
+# Pre-fill data
+
+
+```{r}
+# Clear the environment
+rm(list = ls())
+```
+
+```{r}
+# Import required libraries
+library(dplyr) # A Grammar of Data Manipulation
+library(ggplot2) # Create Elegant Data Visualisations Using the Grammar of Graphics
+library(tidyr) # Tidy Messy Dat
+library(stringr)
+```
+
+## Load data
+
+```{r}
+folder <- "/home/gbastien/Mobilite/projets/EOD/MTMD2024/2025/06-08/"
+fileName <- "base_address_Saguenay_with_lots_subset_pour_import.csv"
+relanceFolder <- "/home/gbastien/Mobilite/projets/EOD/MTMD2024/2025/relance"
+#relancefileName <- "Nationale1.csv"
+relancefileName <- "Base saguenay.csv"
+```
+
+```{r}
+filePath <- file.path(folder, fileName)
+accessCodePrefillData <- read.csv(filePath, sep = ",", header = TRUE)
+summary(accessCodePrefillData)
+```
+
+```{r}
+filePath <- file.path(relanceFolder, relancefileName)
+relanceData <- read.csv(filePath, sep = ",", header = TRUE)
+summary(relanceData)
+```
+
+```{r}
+# Modify the second character of the AccessCode column to '0' and add it as a new column
+relanceData <- relanceData %>%
+    mutate(ModifiedAccessCode = str_replace(AccessCode, "^(.)(.)(.*)$", "\\10\\3"))
+```
+
+
+```{r}
+# Merge relanceData and accessCodePrefillData on ModifiedAccessCode and AccessCode fields
+mergedData <- relanceData %>%
+    inner_join(accessCodePrefillData, by = c("ModifiedAccessCode" = "AccessCode"))
+
+# Display summary of the merged data
+summary(mergedData)
+
+```
+
+```{r}
+
+# Validate that the fields are identical for all records
+validation_results <- mergedData %>%
+    summarise(
+        AdrPost_vs_Address = all(AdrPost == Address),
+        MunNom32_vs_City = all(MunNom32 == City),
+        Strate_vs_strate = all(Strate == strate)
+    )
+
+filtered <- mergedData %>% filter(AdrPost != Address) %>% select(AdrPost, Address, AccessCode)
+
+
+print(validation_results)
+
+```
+
+```{r}
+# Merge relanceData and accessCodePrefillData on ModifiedAccessCode and AccessCode fields
+dataForImport <- mergedData %>%
+    select('AccessCode', 'AdrPost', 'City', 'PostalCode', 'strate', 'combined_address_id', 'combined_street_id', 'municipality_code', 'AddrLat', 'AddrLon', 'No_lot', 'Province') %>% 
+    rename(lot = No_lot) %>% rename(Address = AdrPost)
+
+```
+
+```{r}
+
+# Save the updated data frame to a new CSV file
+output_file <- file.path(relanceFolder, "relance_saguenay.csv")
+write.csv(dataForImport, output_file, row.names = FALSE, na = "")
+cat("Updated data saved to", output_file, "\n")
+```
+

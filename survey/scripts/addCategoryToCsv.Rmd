@@ -1,0 +1,130 @@
+# Pre-fill data
+
+
+```{r}
+# Clear the environment
+rm(list = ls())
+```
+
+```{r}
+# Import required libraries
+library(dplyr) # A Grammar of Data Manipulation
+library(ggplot2) # Create Elegant Data Visualisations Using the Grammar of Graphics
+library(tidyr) # Tidy Messy Dat
+library(stringr)
+```
+
+## Load data
+
+```{r}
+folder <- "/home/gbastien/Mobilite/projets/EOD/MTMD2024/2025/06-08/"
+fileName <- "base_address_nationale_with_lots_pour_import.csv"
+```
+
+```{r}
+filePath <- file.path(folder, fileName)
+accessCodePrefillData <- read.csv(filePath, sep = ",", header = TRUE)
+summary(accessCodePrefillData)
+```
+
+```{r}
+categoryFileName <- "nationale_adresses_avec_categorie.csv"
+categoryFilePath <- file.path(folder, categoryFileName)
+categoryData <- read.csv(categoryFilePath, sep = ",", header = TRUE)
+summary(categoryData)
+```
+
+```{r}
+
+# Merge category data based on the AccessCode field of accessCodePrefillData and the access_code field of categoryData
+accessCodePrefillDataWithCat <- accessCodePrefillData %>%
+    inner_join(categoryData %>% select(access_code, MunNom32, municipality_name_postal, category), 
+              by = c("AccessCode" = "access_code", "City" = "MunNom32"))
+
+summary(accessCodePrefillDataWithCat)
+
+# Summary of lot assignments
+cat("Access codes with categories:", sum(!is.na(accessCodePrefillDataWithCat$category)), "\n")
+cat("Access codes without categories:", sum(is.na(accessCodePrefillDataWithCat$category)), "\n")
+print(table(accessCodePrefillDataWithCat$category, useNA = "ifany"))
+
+```
+
+```{r}
+# Find duplicate access codes in the resulting accessCodePrefillData
+duplicate_access_codes <- accessCodePrefillDataWithCat$AccessCode[duplicated(accessCodePrefillDataWithCat$AccessCode)]
+summary(duplicate_access_codes)
+```
+
+```{r}
+# Get the subset of accessCodePrefillData with duplicate access codes
+duplicates_df <- accessCodePrefillDataWithCat %>%
+    filter(AccessCode %in% duplicate_access_codes) %>%
+    arrange(AccessCode)
+```
+
+```{r}
+# For duplicates, keep only the records where City matches municipality_name_postal in the accesCodePrefillDataWithCat data frame
+accessCodePrefillDataWithCatDedup <- accessCodePrefillDataWithCat %>%
+    filter(!(AccessCode %in% duplicate_access_codes) | (City == municipality_name_postal) |
+           ((City != municipality_name_postal & (str_detect(City, municipality_name_postal) | str_detect(municipality_name_postal, City))))) %>%
+    select(-municipality_name_postal)
+
+summary(accessCodePrefillDataWithCatDedup)
+cat("Access codes with categories:", sum(!is.na(accessCodePrefillDataWithCatDedup$category)), "\n")
+cat("Access codes without categories:", sum(is.na(accessCodePrefillDataWithCatDedup$category)), "\n")
+print(table(accessCodePrefillDataWithCatDedup$category, useNA = "ifany"))
+```
+
+```{r}
+# Take the accessCodePrefillData and add the category from accessCodePrefillDataWithCatDedup
+accessCodePrefillDataWithCatDedupComplete <- accessCodePrefillData %>%
+    left_join(accessCodePrefillDataWithCatDedup %>% select(AccessCode, category), by = "AccessCode")
+```
+
+```{r}
+# Check if there are still duplicate access codes
+duplicate_access_codes_after <- accessCodePrefillDataWithCatDedup$AccessCode[duplicated(accessCodePrefillDataWithCatDedup$AccessCode)]
+summary(duplicate_access_codes_after)
+
+# Get the subset of accessCodePrefillData with duplicate access codes
+duplicates_df <- accessCodePrefillDataWithCatDedup %>%
+    filter(AccessCode %in% duplicate_access_codes_after) %>%
+    arrange(AccessCode)
+
+# Find the missing access codes from accessCodePrefillData that are no in the accessCodePrefillDataWithCatDedup
+missing_access_codes <- setdiff(accessCodePrefillData$AccessCode, accessCodePrefillDataWithCatDedup$AccessCode)
+summary(missing_access_codes)
+```
+
+```{r}
+# Get the subset of accessCodePrefillData with duplicate access codes
+missing_df <- accessCodePrefillData %>%
+    filter(AccessCode %in% missing_access_codes) %>%
+    arrange(AccessCode)
+```
+
+```{r}
+
+# Save the updated data frame to a new CSV file
+output_file <- file.path(folder, "base_address_nationale_with_lots_and_cat.csv")
+write.csv(accessCodePrefillDataWithCatDedupComplete, output_file, row.names = FALSE, na = "")
+cat("Updated data saved to", output_file, "\n")
+```
+
+```{r}
+
+# Save the updated data frame to a new CSV file
+output_file <- file.path(folder, "missing_categ.csv")
+write.csv(missing_df, output_file, row.names = FALSE, na = "")
+cat("Updated data saved to", output_file, "\n")
+```
+
+```{r}
+
+# Save the updated data frame to a new CSV file
+output_file <- file.path(folder, "duplicate_cat.csv")
+write.csv(duplicates_df, output_file, row.names = FALSE, na = "")
+cat("Updated data saved to", output_file, "\n")
+```
+

@@ -1,0 +1,299 @@
+Section: Home
+
+Access code
+Printed on the letter you received.
+
+I consent to be contacted to continue the survey.
+If I do not complete it or if some of the information provided is incoherent.
+- Yes
+- No
+
+Please enter the email or phone number to get in contact
+
+Email address
+
+Phone number
+Format: 123-456-7890
+
+Address
+
+City or municipality
+
+Province
+
+Country
+
+Postal Code
+
+Positioning your home
+Search for your home using its postal code or address by clicking the button below, or please position the location on the map by navigating, zooming, and clicking. Once the location is located, you can move the point for greater precision.
+
+Persons living in your home
+Including yourself and children in shared custody if they were at your home on {{assignedDate}}.
+
+Cars, SUVs, light-duty trucks or vans, etc.
+Available to one or more members of your household.
+
+Bicycles, electric bicycles (e-bikes), or electric scooters owned by household members
+Include only usable bicycles in good condition.
+
+Among these bicycles, how many are electric bicycles (e-bikes)?
+
+Is there at least one person in your household having a permanent disability that limits their daily travel?
+Including yourself
+- Yes
+- No
+- I prefer not to answer
+
+Save and continue
+
+
+
+Section: Household
+
+Age (in years)
+
+Name or nickname that will allow you to identify this person for the remainder of the interview
+Can be a nickname, initials, or who this person represents to you (ex: 'Me','Kiddo','Mum','JT').
+The name is only used to simplify the response process and will be removed from the final dataset.
+
+Permanent physical, intellectual or other disability which influences or limits their daily mobility?
+- Yes
+- No
+- I prefer not to answer
+
+Sex at birth
+Sex assigned at birth or that which appears on legal documents.
+- Female
+- Male
+- I prefer not to answer
+
+I prefer to give the gender
+- Woman
+- Man
+- This person identifies as:
+- I prefer not to answer
+
+Worker
+Including self-employed and artist.
+- Yes, full time (30h and more/week)
+- Yes, part time (less than 30h/week)
+- No
+
+Student
+- Yes, full time
+- Yes, part time
+- No
+
+Educational institution
+- Kindergarten/Childcare/CPE
+- Primary school
+- Secondary school
+- School at home
+- At home
+- CEGEP / College / DEP / AEP
+- Other (specify)
+
+Main occupation
+- Employed full-time (30h and more/week)
+- Employed part-time (less than 30h/week)
+- Work and studies
+- Full-time student
+- Part-time student
+- Retired
+- At home
+- Unemployed / searching for a job
+- Sick leave or parental leave
+- Long-term disability
+- Volunteer
+- Other
+- Prefer not to answer
+
+Before being on leave, did {{nickname}} work?
+- Yes, full time (30h and more/week)
+- Yes, part time (less than 30h/week)
+- No
+
+Highest level of educational attainment
+When in doubt, choose the level which seems to match best
+- No certificate, diploma or degree
+- High school (secondary) diploma or equivalency certificate
+- Apprenticeship or trades certificate or diploma
+- College, CEGEP or other non-university certificate or diploma
+- University certificate or diploma below bachelor level
+- Bachelor's degree or higher
+- I prefer not to answer
+
+Driver's licence
+Include learner's and probationary permits, but do not include moped (motorized scooter) permits.
+- Yes
+- No
+- I don't know
+
+Carsharing member
+Subscription or pass to a carsharing service (ex. Communauto)
+- Yes
+- No
+- I don't know
+
+Does {{nickname}} currently have a valid transit pass or ticket?
+- No
+- Monthly or annual pass
+- Individual tickets or rides
+- I don't know
+
+Does {{nickname}} have a fixed work location?
+- Yes, always on-site at fixed location (not from home)
+- Yes, hybrid work (remote and on-site)
+- Yes, work on the road departing from a fixed location (ex: garage, office, station, restaurant, etc.)
+- No, work on the road departing from home
+- No, work from home or from elsewhere
+
+Before being on leave, did {{nickname}} have a fixed work location?
+- Yes, {{nickname}} worked always on-site at fixed location (not from home)
+- Yes, {{nickname}} did hybrid work (remote and on-site)
+- Yes, {{nickname}} worked on the road departing from a fixed location (ex: garage, office, station, restaurant, etc.)
+- No, {{nickname}} worked on the road departing from home
+- No, {{nickname}} worked from home or from elsewhere
+
+Does {{nickname}} have a fixed study location?
+- Yes, always on-site at fixed location
+- Yes, hybrid studies (remote and on-site)
+- No, remote studies from home or from elsewhere
+
+Name or address of {{nickname}}'s usual place of work
+
+Please locate the usual place of work for {{nickname}}
+Navigate, zoom, and click on the map to identify the location. Once located, you can move the marker for greater precision.
+You can also search for the place on the map using the "Search location" button.
+
+Name or address of {{nickname}}'s school or main study location
+
+Please locate the usual place of study for {{nickname}}.
+Navigate, zoom, and click on the map to identify the location. Once located, you can move the marker for greater precision.
+You can also search for the place on the map using the "Search location" button.
+
+During the last week, when did {{nickname}} travel for work?
+To get to or for any other reason concerning work.
+
+
+During the last week, when did {{nickname}} work remotely?
+
+
+Save and continue
+
+
+
+Section: Long distance trips
+
+In the last 12 months, did you or a member of your household make any trips other than to your usual place of work or study, beyond the limits of the grey area (more than 40 km from home)?
+- Yes
+- No
+- I don't know
+
+How often did you or a member of your household make long-distance trips (more than 40 km) between May and August 2026?
+- Never (0)
+- A few times during the period (1 to 3)
+- A few times a month (4 to 12)
+- One to several times a week (13 or more)
+
+How often did you or a member of your household make long-distance trips (more than 40 km) between January and April 2026?
+- Never (0)
+- A few times during the period (1 to 3)
+- A few times a month (4 to 12)
+- One to several times a week (13 or more)
+
+How often did you or a member of your household make long-distance trips (more than 40 km) between September and December 2025?
+- Never (0)
+- A few times during the period (1 to 3)
+- A few times a month (4 to 12)
+- One to several times a week (13 or more)
+
+Continue
+
+
+
+Section: Traveler identification
+
+Continue
+
+
+
+Section: Journeys
+
+All journeys more than 40km from home have been added
+
+
+
+Section: End
+
+Does your household rent or own your home?
+- Tenant
+- Owner
+- Other
+- I prefer not to respond
+
+What was your household's income range before taxes (gross income), in 2025?
+Optional
+- Less than $15,000
+- $15,000 to $29,999
+- $30,000 to $44,999
+- $45,000 to $59,999
+- $60,000 to $79,999
+- $80,000 to $99,999
+- $100,000 to $149,999
+- $150,000 to $199,999
+- $200,000 and more
+- I don’t know
+- I prefer not to answer
+
+Would you be interested in participating in other studies conducted by the Chaire Mobilite at Polytechnique Montreal?
+- Yes
+- No
+
+Please provide the email address where you can be reached to participate in other studies by the Chaire Mobilite.
+
+Your comments and suggestions about the survey
+Optional
+
+The next questions are optional and are added for research purposes. You can complete the interview without answering them.
+
+Among the vehicles owned by your household, how many are plug-in hybrid vehicles?
+Optional
+
+Among the vehicles owned by your household, how many are electric vehicles?
+Optional
+
+How interesting was this survey to you?
+Optional
+
+How much time do you think you spent answering this survey (in minutes)?
+Optional
+
+Do you feel that the length of the survey was too short, about right, or too long?
+Optional
+
+How easy or difficult was it for you to answer the questions in this survey?
+Optional
+
+How burdensome (demanding) did you find this survey to be?
+Optional
+
+Have you considered, at any point, abandoning the survey?
+Optional
+- Yes
+- No
+- I don't know
+
+Complete the interview
+
+
+
+Section: Survey completed
+
+Thank you for your participation!
+
+We thank you for taking the time to fill out this survey. Your answers have been recorded. You can edit your answers by clicking on any of the sections in the menu at the top of the page.
+
+
+

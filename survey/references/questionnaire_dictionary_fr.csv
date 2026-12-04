@@ -1,0 +1,443 @@
+""
+Section,Domicile
+Abréviation,h_
+""
+Champ,accessCode
+Type de question,Champ de texte
+Conditionnel,accessCodeIsSetCustomConditional
+Question,"Code d'accès
+Inscrit dans la lettre reçue."
+""
+Champ,acceptToBeContactedForHelp
+Type de question,Bouton radio
+Question,"Je consens à être contacté(e) pour continuer ou préciser le questionnaire. 
+Si je ne le termine pas ou si certains des renseignements fournis sont incohérents."
+Valeurs,"yes : Oui
+no : Non"
+""
+Champ,contactEmail
+Type de question,Champ de texte
+Conditionnel,acceptsToBeContactedForHelp : acceptToBeContactedForHelp === yes
+Question,Adresse courriel
+""
+Champ,phoneNumber
+Type de question,Champ de texte
+Conditionnel,acceptsToBeContactedForHelp : acceptToBeContactedForHelp === yes
+Question,"Numéro de téléphone
+Format: 123-456-7890"
+""
+Champ,h_address
+Type de question,Champ de texte
+Question,Adresse
+""
+Champ,h_city
+Type de question,Champ de texte
+Question,Ville ou municipalité
+""
+Champ,h_region
+Type de question,Champ de texte
+Conditionnel,hiddenWithQuebecAsDefaultValueCustomConditional
+Question,Province
+""
+Champ,h_country
+Type de question,Champ de texte
+Conditionnel,hiddenWithCanadaAsDefaultValueCustomConditional
+Question,Pays
+""
+Champ,h_postalCode
+Type de question,Champ de texte
+Question,Code postal
+""
+Champ,h_geography
+Type de question,Champ personnalisé
+Question,"Positionnement de votre domicile
+Recherchez votre domicile en utilisant son code postal ou son adresse en cliquant sur le bouton ci-dessous, ou veuillez positionner le lieu sur la carte en naviguant, zoomant et cliquant. Une fois le lieu localisé, vous pouvez déplacer le point pour plus de précision."
+""
+Champ,household.size
+Type de question,Champ personnalisé
+Question,"Personnes habitant votre domicile ou logement
+Y compris vous-même et les enfants en garde partagée s'ils étaient à votre domicile le {{assignedDate}}."
+""
+Champ,household.carNumber
+Type de question,Bouton radio numérique
+Question,"Automobiles, VUS, camions légers ou fourgonnettes, etc.
+À la disposition de votre ménage."
+Valeurs,"0
+1
+2
+3
+4
+5
+6+"
+""
+Champ,household.bicycleNumber
+Type de question,Bouton radio numérique
+Question,"Vélos, vélos électriques ou trottinettes électriques possédés par les membres du ménage
+Inclure seulement les vélos utilisables en bon état."
+Valeurs,"0
+1
+2
+3
+4
+5
+6+"
+""
+Champ,household.electricBicycleNumber
+Type de question,Bouton radio numérique
+Conditionnel,hasHouseholdBicycleConditional : hh_bicycleNumber >= 1
+Question,"Parmi ces vélos, combien sont des vélos électriques ou à assistance électrique?"
+Valeurs,"Min : 0
+Max : household.bicycleNumber"
+""
+Champ,household.atLeastOnePersonWithDisability
+Type de question,Bouton radio
+Conditionnel,hasHouseholdSize2OrMoreConditional : hh_size >= 2
+Question,"Y a-t-il au moins une personne dans votre ménage avec une incapacité permanente qui limite ses déplacements quotidiens?
+Y compris vous-même"
+Valeurs,"yes : Oui
+no : Non
+preferNotToAnswer : Je préfère ne pas répondre"
+""
+""
+""
+Section,Ménage
+Abréviation,hh_
+""
+Champ,age
+Type de question,Champ numérique
+Question,Âge (en années)
+""
+Champ,nickname
+Type de question,Champ de texte
+Conditionnel,hasPersonCount2OrMoreCustomConditional
+Question,"Nom ou surnom pour identifier cette personne pour la suite de l'entrevue
+Peut être un surnom, des initiales, ou encore ce que cette personne est pour vous (ex: 'Moi', 'Toto', 'Maman', 'PN').
+Ce nom est seulement utilisé pour faciliter l'enquête et sera ensuite supprimé."
+""
+Champ,hasDisability
+Type de question,Bouton radio
+Conditionnel,hasOnePersonWithDisabilityOrHhSize1CustomConditional
+Question,"Incapacité permanente d'ordre physique, intellectuelle ou autre qui influence ou limite ses déplacements quotidiens?"
+Valeurs,"yes : Oui
+no : Non
+preferNotToAnswer : Je préfère ne pas répondre"
+""
+Champ,sexAssignedAtBirth
+Type de question,Bouton radio
+Conditionnel,ifAge5orMoreConditional : ${currentPerson}.age >= 5
+Question,"Sexe à la naissance
+Sexe assigné à la naissance ou inscrit dans les documents légaux."
+Valeurs,"female : Femme
+male : Homme
+preferNotToAnswer : Je préfère ne pas répondre"
+""
+Champ,gender
+Type de question,Bouton radio
+Conditionnel,hasPreferNotToAnswerToSexAssignedConditional : ${currentPerson}.sexAssignedAtBirth === preferNotToAnswer
+Question,Je préfère donner le genre
+Valeurs,"female : Femme
+male : Homme
+custom : Cette personne s'identifie comme:
+preferNotToAnswer : Je préfère ne pas répondre"
+""
+Champ,workerType
+Type de question,Bouton radio
+Conditionnel,ifAge14orMoreConditional : ${currentPerson}.age >= 14
+Question,"Travaill{{gender:eur/euse/eur(-euse)/eur(-euse)}}
+Incluant travaill{{gender:eur/euse/eur(-euse)/eur(-euse)}} autonome et artiste."
+Valeurs,"fullTime : Oui, à temps plein (30h et plus/semaine)
+partTime : Oui, à temps partiel (moins de 30h/semaine)
+no : Non"
+""
+Champ,studentType
+Type de question,Bouton radio
+Conditionnel,ifAge16OrMoreConditional : ${currentPerson}.age >= 16
+Question,Étudiant{{gender:/e/(e)/(e)}}
+Valeurs,"fullTime : Oui, à temps plein
+partTime : Oui, à temps partiel
+no : Non"
+""
+Champ,schoolType
+Type de question,Champ personnalisé
+Conditionnel,ifAge15OrLessConditional : ${currentPerson}.age <= 15 && ${currentPerson}.age !== null
+Question,Établissement d'enseignement
+Valeurs,"kindergarten (ifAge5OrLessConditional : ${currentPerson}.age <= 5) : Garderie/CPE
+primarySchool (ifAge4to13Conditional : ${currentPerson}.age >= 4 && ${currentPerson}.age <= 13) : École primaire
+secondarySchool (ifAge11OrMoreConditional : ${currentPerson}.age >= 11) : École secondaire
+schoolAtHome (ifAge4to15Conditional : ${currentPerson}.age >= 4 && ${currentPerson}.age <= 15) : École à la maison
+atHome (ifAge5OrLessConditional : ${currentPerson}.age <= 5) : À la maison
+collegeCegepDepAep (ifAge15OrMoreConditional : ${currentPerson}.age >= 15) : CEGEP / Collège / DEP / AEP
+other : Autre (spécifiez)"
+""
+Champ,occupation
+Type de question,Bouton radio
+Conditionnel,personOccupationCustomConditional
+Question,Occupation principale
+Valeurs,"fullTimeWorker : Travail à temps plein (30h et plus/semaine)
+partTimeWorker : Travail à temps partiel (moins de 30h/semaine)
+workerAndStudent : Travail et études
+fullTimeStudent : Études à temps plein
+partTimeStudent : Études à temps partiel
+retired (ifAge40OrMoreConditional : ${currentPerson}.age >= 40) : À la retraite
+atHome : À la maison
+unemployed : En chômage / en recherche d'emploi
+parentalOrSickLeave : Congé de maladie ou congé parental
+longTermDisability : Invalidité de longue durée
+volunteer : Bénévole
+other : Autre
+preferNotToAnswer : Préfère ne pas répondre"
+""
+Champ,workerTypeBeforeLeave
+Type de question,Bouton radio
+Conditionnel,parentalOrSickLeaveConditional : ${currentPerson}.occupation === parentalOrSickLeave
+Question,"Avant d’être en congé, est-ce que {{nickname}} travaillait?"
+Valeurs,"fullTime : Oui, à temps plein (30h et plus/semaine)
+partTime : Oui, à temps partiel (moins de 30h/semaine)
+no : Non"
+""
+Champ,educationalAttainment
+Type de question,Bouton radio
+Conditionnel,ifAge15OrMoreConditional : ${currentPerson}.age >= 15
+Question,"Plus haut niveau de scolarité
+En cas de doute, sélectionnez le niveau de scolarité qui se rapproche le plus de votre parcours."
+Valeurs,"noneOrPrimaryEducation : Aucun certificat, diplôme ou degré
+secondaryEducation : Diplôme d'études secondaires ou attestation d'équivalence
+postSecondaryNonTertiaryEducation : Diplôme d'apprenti ou d'une école de métiers
+shortCycleTertiaryEducation : Diplôme d'un cégep ou collège
+diplomaBelowBachelor : Certificat ou diplôme universitaire inférieur au baccalauréat
+bachelorOrHigher : Certificat ou diplôme universitaire niveau baccalauréat ou supérieur
+preferNotToAnswer : Je préfère ne pas répondre"
+""
+Champ,drivingLicenseOwnership
+Type de question,Bouton radio
+Conditionnel,ifAge16OrMoreConditional : ${currentPerson}.age >= 16
+Question,"Permis de conduire
+Inclure les permis d’apprenti{{gender:e}} conduct{{gender:eur/rice/eur(-rice)/eur(-rice)}} et probatoires, mais ne pas inclure les permis de cyclomoteur/scooter."
+Valeurs,"yes : Oui
+no : Non
+dontKnow : Je ne sais pas"
+""
+Champ,carSharingMember
+Type de question,Bouton radio
+Conditionnel,hasDrivingLicenseConditional : ${currentPerson}.drivingLicenseOwnership === yes
+Question,"Membre Autopartage
+Abonnement ou laissez-passer à un service d'autopartage (ex. Communauto)"
+Valeurs,"yes : Oui
+no : Non
+dontKnow : Je ne sais pas"
+""
+Champ,transitPasses
+Type de question,Case à cocher
+Conditionnel,ifAge6OrMoreConditional : ${currentPerson}.age >= 6
+Question,Est-ce que {{nickname}} détient présentement un laissez-passer ou un abonnement de transport en commun valide?
+Valeurs,"no : Non
+transitPass : Passe ou titre mensuel ou annuel
+tickets : Titres ou billets individuels
+dontKnow : Je ne sais pas"
+""
+Champ,workPlaceType
+Type de question,Bouton radio
+Conditionnel,isWorkerConditional : ${currentPerson}.occupation === fullTimeWorker || ${currentPerson}.occupation === partTimeWorker || ${currentPerson}.occupation === workerAndStudent
+Question,Est-ce que {{nickname}} a un lieu d'emploi fixe?
+Valeurs,"onLocation : Oui, travail au lieu fixe en présentiel en tout temps (hors domicile)
+hybrid : Oui, travail en mode hybride (télétravail et en présentiel)
+onTheRoadWithUsualPlace : Oui, travail sur la route avec départ d'un lieu fixe (ex: garage, bureau, poste, restaurant, etc.)
+onTheRoadWithoutUsualPlace : Non, travail sur la route avec départ du domicile
+remote : Non, travail à partir du domicile ou à distance"
+""
+Champ,workPlaceTypeBeforeLeave
+Type de question,Bouton radio
+Conditionnel,wasWorkerBeforeLeaveConditional : ${currentPerson}.workerTypeBeforeLeave === fullTime || ${currentPerson}.workerTypeBeforeLeave === partTime
+Question,"Avant d’être en congé, est-ce que {{nickname}} avait un lieu d'emploi fixe?"
+Valeurs,"onLocation : Oui, {{nickname}} travaillait au lieu fixe en présentiel en tout temps (hors domicile)
+hybrid : Oui, {{nickname}} travaillait en mode hybride (télétravail et en présentiel)
+onTheRoadWithUsualPlace : Oui, {{nickname}} travaillait sur la route avec départ d'un lieu fixe (ex: garage, bureau, poste, restaurant, etc.)
+onTheRoadWithoutUsualPlace : Non, {{nickname}} travaillait sur la route avec départ du domicile
+remote : Non, {{nickname}} travaillait à partir du domicile ou à distance"
+""
+Champ,schoolPlaceType
+Type de question,Bouton radio
+Conditionnel,isStudentConditional : ${currentPerson}.occupation === fullTimeStudent || ${currentPerson}.occupation === partTimeStudent || ${currentPerson}.occupation === workerAndStudent
+Question,Est-ce que {{nickname}} a un lieu d'études fixe?
+Valeurs,"onLocation : Oui, études au lieu fixe en présentiel en tout temps
+hybrid : Oui, études en mode hybride (télé-études et en présentiel)
+remote : Non, études à partir du domicile ou à distance"
+""
+Champ,usualWorkPlace.name
+Type de question,Champ de texte
+Conditionnel,hasWorkingLocationConditional : ${currentPerson}.workPlaceType === onLocation || ${currentPerson}.workPlaceType === hybrid || ${currentPerson}.workPlaceType === onTheRoadWithUsualPlace || ${currentPerson}.workPlaceTypeBeforeLeave === onLocation || ${currentPerson}.workPlaceTypeBeforeLeave === hybrid || ${currentPerson}.workPlaceTypeBeforeLeave === onTheRoadWithUsualPlace
+Question,Nom ou adresse du lieu habituel de travail de {{nickname}}
+""
+Champ,usualWorkPlace.geography
+Type de question,Champ personnalisé
+Conditionnel,hasWorkingLocationConditional : ${currentPerson}.workPlaceType === onLocation || ${currentPerson}.workPlaceType === hybrid || ${currentPerson}.workPlaceType === onTheRoadWithUsualPlace || ${currentPerson}.workPlaceTypeBeforeLeave === onLocation || ${currentPerson}.workPlaceTypeBeforeLeave === hybrid || ${currentPerson}.workPlaceTypeBeforeLeave === onTheRoadWithUsualPlace
+Question,"Veuillez localiser le lieu de travail habituel de {{nickname}}
+Naviguez, zoomez, et cliquez sur la carte pour localiser le lieu. Une fois localisé, vous pourrez déplacer le point sur la carte pour davantage de précision.
+Vous pouvez également chercher le lieu sur la carte en utilisant le bouton ""Chercher le lieu""."
+""
+Champ,usualSchoolPlace.name
+Type de question,Champ de texte
+Conditionnel,personUsualSchoolPlaceNameCustomConditional
+Question,Nom ou adresse du lieu habituel d’études de {{nickname}}
+""
+Champ,usualSchoolPlace.geography
+Type de question,Champ personnalisé
+Question,"Veuillez localiser le lieu habituel d’études de {{nickname}}.
+Naviguez, zoomez, et cliquez sur la carte pour localiser le lieu. Une fois localisé, vous pourrez déplacer le point sur la carte pour davantage de précision.
+Vous pouvez également chercher le lieu sur la carte en utilisant le bouton ""Chercher le lieu""."
+""
+Champ,travelToWorkDays
+Type de question,Case à cocher
+Conditionnel,isWorkerConditional : ${currentPerson}.occupation === fullTimeWorker || ${currentPerson}.occupation === partTimeWorker || ${currentPerson}.occupation === workerAndStudent
+Question,"Durant la semaine dernière, quand {{nickname}} s'est-{{gender:il/elle/iel/il(-elle)}} déplacé{{gender:/e/(e)/(e)}} pour le travail?
+Pour se rendre au travail ou toute autre raison concernant le travail."
+""
+Champ,remoteWorkDays
+Type de question,Case à cocher
+Conditionnel,personRemoteWorkDaysConditional : ${currentPerson}.workPlaceType === remote || ${currentPerson}.workPlaceType === hybrid
+Question,"Durant la semaine dernière, quand {{nickname}} a-t-{{gender:il/elle/iel/il(-elle)}} fait du télétravail?"
+""
+""
+""
+Section,Déplacements longue distance
+Abréviation,ld_
+""
+Champ,household.madeLongDistanceTripsInLastYear
+Type de question,Bouton radio
+Question,"Au cours des 12 derniers mois, est-ce que vous ou un des membres de votre ménage avez effectué au moins un déplacement, autre qu’à votre lieu habituel de travail ou d’études, qui a franchi les limites de cette zone grise (plus de 40 km du domicile)?"
+Valeurs,"yes : Oui
+no : Non
+dontKnow : Je ne sais pas"
+""
+Champ,household.longDistanceTripsMayAugust
+Type de question,Bouton radio
+Conditionnel,madeLongDistanceTripsConditional : hh_madeLongDistanceTripsInLastYear === yes
+Question,À quelle fréquence vous ou un des membres de votre ménage avez-vous effectué des déplacements longue distance (plus de 40 km) de mai à août 2026?
+Valeurs,"00_00 : Jamais (0)
+01_03 : Quelques fois durant la période (1 à 3)
+04_12 : Quelques fois par mois (4 à 12)
+13_99 : Une à plusieurs fois par semaine (13 ou plus)"
+""
+Champ,household.longDistanceTripsJanuaryApril
+Type de question,Bouton radio
+Conditionnel,madeLongDistanceTripsConditional : hh_madeLongDistanceTripsInLastYear === yes
+Question,À quelle fréquence vous ou un des membres de votre ménage avez-vous effectué des déplacements longue distance (plus de 40 km) de janvier à avril 2026?
+Valeurs,"00_00 : Jamais (0)
+01_03 : Quelques fois durant la période (1 à 3)
+04_12 : Quelques fois par mois (4 à 12)
+13_99 : Une à plusieurs fois par semaine (13 ou plus)"
+""
+Champ,household.longDistanceTripsSeptemberDecember
+Type de question,Bouton radio
+Conditionnel,madeLongDistanceTripsConditional : hh_madeLongDistanceTripsInLastYear === yes
+Question,À quelle fréquence vous ou un des membres de votre ménage avez-vous effectué des déplacements longue distance (plus de 40 km) de septembre à décembre 2025?
+Valeurs,"00_00 : Jamais (0)
+01_03 : Quelques fois durant la période (1 à 3)
+04_12 : Quelques fois par mois (4 à 12)
+13_99 : Une à plusieurs fois par semaine (13 ou plus)"
+""
+""
+""
+Section,Fin
+Abréviation,e_
+""
+Champ,household.ownership
+Type de question,Bouton radio
+Question,Est-ce que votre ménage est locataire ou propriétaire de votre logement?
+Valeurs,"tenant : Locataire
+owner : Propriétaire
+other : Autre
+preferNotToAnswer : Je préfère ne pas répondre"
+""
+Champ,household.income
+Type de question,Liste déroulante
+Question,"Tranche de revenu avant impôts (brut) du ménage, en 2025?
+Facultatif"
+Valeurs,"000000_014999 : Moins de 15 000 $
+015000_029999 : 15 000 $ à 29 999 $
+030000_044999 : 30 000 $ à 44 999 $
+045000_059999 : 45 000 $ à 59 999 $
+060000_079999 : 60 000 $ à 79 999 $
+080000_099999 : 80 000 $ à 99 999 $
+100000_149999 : 100 000 $ à 149 999 $
+150000_199999 : 150 000 $ à 199 999 $
+200000_999999 : 200 000 $ et plus
+dontKnow : Je ne sais pas
+refusal : Je préfère ne pas répondre"
+""
+Champ,e_wouldLikeToParticipateInOtherSurveysChaireMobilite
+Type de question,Bouton radio
+Question,Seriez-vous intéressés à participer à d'autres études menées par la Chaire Mobilité de Polytechnique Montréal?
+Valeurs,"yes : Oui
+no : Non"
+""
+Champ,e_wouldLikeToParticipateInOtherSurveysChaireMobiliteContactEmail
+Type de question,Champ de texte
+Conditionnel,wantToParticipateInOtherSurveysChaireMobiliteConditional : e_wouldLikeToParticipateInOtherSurveysChaireMobilite === yes
+Question,Veuillez fournir une adresse courriel de contact pour participer à d'autres études de la Chaire Mobilité.
+""
+Champ,e_commentsOnSurvey
+Type de question,Zone de texte
+Question,"Vos commentaires et suggestions sur le questionnaire
+Facultatif"
+""
+Champ,household.pluginHybridCarNumber
+Type de question,Bouton radio numérique
+Conditionnel,householdHasCars : hh_carNumber >= 1
+Question,"Parmi les véhicules possédés par votre ménage, combien sont des véhicules hybrides rechargeables?
+Facultatif"
+Valeurs,"Min : 0
+Max : household.carNumber"
+""
+Champ,household.electricCarNumber
+Type de question,Bouton radio numérique
+Conditionnel,householdHasCars : hh_carNumber >= 1
+Question,"Parmi les véhicules possédés par votre ménage, combien sont des véhicules électriques?
+Facultatif"
+Valeurs,"Min : 0
+Max : household.carNumber"
+""
+Champ,e_interestOfTheSurvey
+Type de question,Curseur de plage
+Question,"Dans quelle mesure cette enquête a-t-elle été intéressante pour vous?
+Facultatif"
+Valeurs,"0 : Pas du tout
+50 : Neutre
+100 : Très intéressante"
+""
+Champ,e_timeSpentAnswering
+Type de question,Champ numérique
+Question,"Combien de temps pensez-vous avoir passé à répondre à cette enquête (en minutes)?
+Facultatif"
+""
+Champ,e_durationOfTheSurvey
+Type de question,Curseur de plage
+Question,"Pensez-vous que la durée de l'enquête était trop courte, correcte ou trop longue?
+Facultatif"
+Valeurs,"0 : Trop court
+50 : Juste comme il faut
+100 : Trop long"
+""
+Champ,e_difficultyOfTheSurvey
+Type de question,Curseur de plage
+Question,"Dans quelle mesure vous a-t-il été facile ou difficile de répondre aux questions de cette enquête?
+Facultatif"
+Valeurs,"0 : Très facile
+50 : Modérément difficile
+100 : Très difficile"
+""
+Champ,e_burdenOfTheSurvey
+Type de question,Curseur de plage
+Question,"Dans quelle mesure avez-vous trouvé cette enquête pénible (exigeante)?
+Facultatif"
+Valeurs,"0 : Pas du tout
+50 : Modérément pénible
+100 : Très pénible"
+""
+Champ,e_consideredAbandoningSurvey
+Type de question,Bouton radio
+Question,"Avez-vous pensé, à un moment ou un autre, abandonner l'enquête?
+Facultatif"
+Valeurs,"yes : Oui
+no : Non
+dontKnow : Je ne sais pas"
