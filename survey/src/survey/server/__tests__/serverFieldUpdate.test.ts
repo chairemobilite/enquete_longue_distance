@@ -240,3 +240,65 @@ describe('test complete survey', function () {
     });
 
 });
+
+describe('sections actions', function () {
+    const updateCallback = (updateCallbacks.find((callback) => callback.field === '_sections._actions') as any).callback;
+
+    beforeEach(() => {
+        jest.setSystemTime(new Date('2026-12-07T12:00:00'));
+    });
+
+    test.each([
+        {
+            description: 'sets the date range when the existing value is invalid',
+            setup: (interview: InterviewAttributes) => {
+                interview.response._longDistanceTripsDateRange = 'invalid';
+            },
+            expectedValues: {
+                '_longDistanceTripsDateRange': ['2026-11-08', '2026-12-05']
+            }
+        },
+        {
+            description: 'does not replace a date range that is already an array',
+            setup: (interview: InterviewAttributes) => {
+                interview.response._longDistanceTripsDateRange = ['2026-11-01', '2026-11-28'];
+            },
+            expectedValues: {}
+        },
+        {
+            description: 'sets the date range when the value is undefined',
+            setup: (interview: InterviewAttributes) => {
+                interview.response._longDistanceTripsDateRange = undefined;
+            },
+            expectedValues: {
+                '_longDistanceTripsDateRange': ['2026-11-08', '2026-12-05']
+            }
+        },
+        {
+            description: 'sets the date range on a saturday',
+            setup: (interview: InterviewAttributes) => {
+                interview.response._longDistanceTripsDateRange = undefined;
+                jest.setSystemTime(new Date('2026-12-05T12:00:00'))
+            },
+            expectedValues: {
+                '_longDistanceTripsDateRange': ['2026-11-01', '2026-11-28']
+            }
+        },
+        {
+            description: 'sets the date range on a sunday',
+            setup: (interview: InterviewAttributes) => {
+                interview.response._longDistanceTripsDateRange = undefined;
+                jest.setSystemTime(new Date('2026-12-06T12:00:00'))
+            },
+            expectedValues: {
+                '_longDistanceTripsDateRange': ['2026-11-08', '2026-12-05']
+            }
+        }
+    ])('$description', async ({ setup, expectedValues }) => {
+        const interview = _cloneDeep(baseInterview);
+        setup(interview);
+
+        expect(await updateCallback(interview, interview.response._longDistanceTripsDateRange)).toEqual(expectedValues);
+    });
+
+});

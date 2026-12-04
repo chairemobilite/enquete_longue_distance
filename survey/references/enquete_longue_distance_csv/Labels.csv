@@ -13,3 +13,5 @@ household,errors.selectOneOrMoreAnswer,Sélectionnez une ou des réponses.,Selec
 household,errors.selectPreferNotToAnswerWhenNoOtherChoiceSelected,"Sélectionnez ""Préfère ne pas répondre"" seulement si aucun autre choix n'est sélectionné.","Select ""Prefer not to answer"" only if no other choice is selected.",,
 household,schoolTypeBetween4And15,**Type d'école**,**School type**,,
 household,schoolTypeLessThan4,**Type de garde**,**Childcare type**,,
+travelerIdentification,hhMembers16Plus.none,Aucune personne,None,,
+travelerIdentification,errors.NoneSelectedWithMembers,"Sélectionnez ""Aucune personne"" seulement si aucun membre de votre ménage n'a effectué de déplacement longue distance.","Select ""None"" only if no member of your household has made a long distance trip.",,

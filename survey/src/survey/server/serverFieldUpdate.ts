@@ -1,3 +1,4 @@
+import moment from 'moment';
 import { _isBlank } from 'chaire-lib-common/lib/utils/LodashExtensions';
 import { validateAccessCode } from 'evolution-backend/lib/services/accessCode';
 import { getResponse } from 'evolution-common/lib/utils/helpers';
@@ -51,6 +52,26 @@ const getPostalCodeFromParticipant = async (interview: InterviewAttributes): Pro
         return postalCode;
     }
     return undefined;
+};
+
+const LONG_DISTANCE_TRIP_RANGE_FIELD = '_longDistanceTripsDateRange';
+// Set the long distance date range for the current interview if not set
+const setDateRangeIfNotSet = (interview) => {
+    const tripRange = getResponse(interview, LONG_DISTANCE_TRIP_RANGE_FIELD, null);
+    if (!Array.isArray(tripRange)) {
+        // FIXME Determine if this is correct, 4 entire weeks starting a sunday and ending last saturday (excluding today)
+        const today = moment().startOf('day');
+        // set day of week to last saturday. Saturday this week is 6. 6 - 7 = -1 for last saturday
+        const lastSaturday = today.clone().day(-1);
+
+        const range = {
+            start: lastSaturday.clone().subtract(27, 'days').format('YYYY-MM-DD'), // Sunday, 4 weeks earlier
+            end: lastSaturday.clone().endOf('day').format('YYYY-MM-DD') // Saturday
+        };
+
+        return { [`${LONG_DISTANCE_TRIP_RANGE_FIELD}`]: [range.start, range.end] };
+    }
+    return {};
 };
 
 export default [
@@ -119,6 +140,24 @@ export default [
                 return {};
             } catch (error) {
                 console.error('error attempting to set the interview as completed', error);
+                return {};
+            }
+        }
+    },
+    {
+        field: '_sections._actions',
+        runOnValidatedData: false, // make sure not to run in validation mode!
+        callback: async (interview: InterviewAttributes, value) => {
+            try {
+                // FIXME When
+                // https://github.com/chairemobilite/evolution/issues/1138 is
+                // implemented, this should be done in that hook and not here, as it
+                // is a hack to hook on a field that is updated right after a new
+                // login/access
+                const responseContent = setDateRangeIfNotSet(interview);
+                return responseContent;
+            } catch (error) {
+                console.error('error evaluating if the assigned day needs to be modified', error);
                 return {};
             }
         }

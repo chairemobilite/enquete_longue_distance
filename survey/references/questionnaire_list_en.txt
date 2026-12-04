@@ -215,6 +215,16 @@ Continue
 
 Section: Traveler identification
 
+The following questions relate to the reference period from {{startDate}} to {{endDate}}
+
+Have you traveled more than 40km from your home (area outside the circle) between {{startDate}} and {{endDate}} for reasons other than going to your main workplace or school?
+- Yes
+- No
+
+Indicate which members of your household made at least one trip outside your home area (outside the 40 km-radius circle), between {{startDate}} and {{endDate}}.
+Only consider trips for reasons other than going to their main workplace or school.
+
+
 Continue
 
 

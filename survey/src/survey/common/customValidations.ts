@@ -209,3 +209,11 @@ export const uniqueNicknameCustomValidation: ValidationFunction = (value, _custo
         }
     ];
 };
+
+export const noneCheckedAloneCustomValidation: ValidationFunction = (value, _customValue, interview, path) => [
+    ...requiredValidation(value, _customValue, interview, path),
+    {
+        validation: !_isBlank(value) && Array.isArray(value) && value.includes('none') && value.length > 1,
+        errorMessage: (t: TFunction) => t('travelerIdentification:errors.NoneSelectedWithMembers')
+    }
+];
