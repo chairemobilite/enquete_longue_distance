@@ -1,0 +1,97 @@
+# Pre-fill data
+
+
+```{r}
+# Clear the environment
+rm(list = ls())
+```
+
+```{r}
+# Import required libraries
+library(dplyr) # A Grammar of Data Manipulation
+library(ggplot2) # Create Elegant Data Visualisations Using the Grammar of Graphics
+library(tidyr) # Tidy Messy Dat
+library(stringr)
+```
+
+## Load data
+
+```{r}
+folder <- "/home/gbastien/Mobilite/projets/EOD/MTMD2024/2025/06-08/"
+fileName <- "base_address_nationale.csv"
+```
+
+```{r}
+filePath <- file.path(folder, fileName)
+accessCodePrefillData <- read.csv(filePath, sep = ",", header = TRUE)
+summary(accessCodePrefillData)
+```
+
+```{r}
+folderWithLotFiles <- "/home/gbastien/Mobilite/projets/EOD/MTMD2024/2025/Lots/CsvNat"
+```
+
+```{r}
+# List all lot files in the folder
+lot_files <- list.files(folderWithLotFiles, pattern = "lotN_\\d+\\.csv", full.names = TRUE)
+
+# Extract lot numbers from filenames
+lot_numbers <- as.numeric(str_extract(basename(lot_files), "\\d+"))
+
+# Initialize a list to track all access codes found
+all_access_codes <- character(0)
+# Create a new column in accessCodePrefillData to store the lot number
+accessCodePrefillData$lot <- NA
+
+# Process each lot file
+for (i in seq_along(lot_files)) {
+    lot_file <- lot_files[i]
+    lot_number <- lot_numbers[i]
+
+    print(paste("Processing lot file:", lot_file, "for lot number:", lot_number))
+    
+    # Read the lot file with Latin-1 encoding for French accents
+    lot_data <- read.csv(lot_file, sep = ";", header = TRUE, fileEncoding = "latin1")
+    
+    # Display summary of the lot data
+    summary(lot_data)
+    
+    # Use the correct column name "Code d'accès" instead of AccessCode
+    lot_access_codes <- lot_data$"access_code"
+    
+    # Check for duplicates with previously processed files
+    duplicate_codes <- intersect(lot_access_codes, all_access_codes)
+    if (length(duplicate_codes) > 0) {
+        warning(paste("Duplicate access codes found in lot", lot_number, ":", 
+                                 paste(duplicate_codes, collapse = ", ")))
+    }
+    
+    # Add these codes to our tracking list
+    all_access_codes <- c(all_access_codes, lot_access_codes)
+    
+    # Match and update the lot column in the main dataset
+    accessCodePrefillData$lot[accessCodePrefillData$"access_code" %in% lot_access_codes] <- lot_number
+}
+
+# Check for any access codes that appear in multiple lot files
+duplicate_check <- table(all_access_codes)
+duplicates <- names(duplicate_check[duplicate_check > 1])
+if (length(duplicates) > 0) {
+    warning(paste("The following access codes appear in multiple lot files:", 
+                             paste(duplicates, collapse = ", ")))
+}
+
+# Summary of lot assignments
+cat("Access codes assigned to lots:", sum(!is.na(accessCodePrefillData$lot)), "\n")
+cat("Access codes without lot assignment:", sum(is.na(accessCodePrefillData$lot)), "\n")
+print(table(accessCodePrefillData$lot, useNA = "ifany"))
+```
+
+```{r}
+
+# Save the updated data frame to a new CSV file
+output_file <- file.path(folder, "base_address_nationale_with_lots.csv")
+write.csv(accessCodePrefillData, output_file, row.names = FALSE, na = "")
+cat("Updated data saved to", output_file, "\n")
+```
+
