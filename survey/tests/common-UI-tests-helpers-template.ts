@@ -310,6 +310,24 @@ export const fillTraveleridentificationSectionTests = ({ context, householdSize 
     // Progress bar test for travelerIdentification section
     testHelpers.sectionProgressBarTest({ context, sectionName: 'travelerIdentification', completionPercentage: 0 });
 
+    // Test infotext widget journeyIntroText
+    testHelpers.waitTextVisible({ context, text: '?' });
+
+    // Test radio widget personDidLongDistanceTripsInDateRangeSizeOne with conditional hhMembers16PlusSizeOneCustomConditional with choices yesNo
+    /* @link file://./../src/survey/common/conditionals.tsx */
+    /* @link file://./../src/survey/common/choices.tsx */
+    testHelpers.inputVisibleTest({ context, path: 'household.personDidLongDistanceTripsInDateRangeSizeOne', isVisible: true });
+    testHelpers.inputRadioTest({ context, path: 'household.personDidLongDistanceTripsInDateRangeSizeOne', value: '?' });
+
+    // Test checkbox widget personsWithLongDistanceTripsInDateRange with conditional hhMembers16PlusSizeMoreThanOneCustomConditional with choices hhMembers16PlusOrNoneCustomChoices
+    /* @link file://./../src/survey/common/conditionals.tsx */
+    /* @link file://./../src/survey/common/choices.tsx */
+    testHelpers.inputVisibleTest({ context, path: 'household.personsWithLongDistanceTripsInDateRange', isVisible: true });
+    testHelpers.inputCheckboxTest({ context, path: 'household.personsWithLongDistanceTripsInDateRange', values: ['?'] });
+
+    // Test custom widget householdLongDistanceIntroMap
+    // Implement custom test
+
     // Test nextbutton widget buttonCompleteTravelerIdentification
     testHelpers.inputNextButtonTest({ context, text: '?', nextPageUrl: '?' });
 

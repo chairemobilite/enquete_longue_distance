@@ -2,4 +2,24 @@
 # The Evolution Generator is used to automate the creation of consistent, reliable code.
 # Any changes made to this file will be overwritten.
 
+journeyIntroText: >-
+    Les questions suivantes portent sur la <strong>période de référence du {{startDate}}
+    au {{endDate}}</strong>
+personDidLongDistanceTripsInDateRangeSizeOne: >-
+    Avez-vous effectué au moins un <strong>déplacement à plus de 40km de votre lieu
+    de domicile</strong> (zone à l’extérieur du cercle) entre le {{startDate}} et
+    le {{endDate}} pour des raisons autres que de vous rendre à votre lieu principal
+    de travail ou d’études?
+personsWithLongDistanceTripsInDateRange: >-
+    Sélectionner tous les membres de votre ménage ayant effectué au moins un <strong>déplacement
+    à plus de 40 km de votre lieu de domicile</strong> (zone à l’extérieur du cercle)
+    entre le {{startDate}} et le {{endDate}}.<br />Ne considérer que les déplacements
+    effectués pour des raisons autres que se rendre à son lieu de travail principal
+    ou d’études.
 buttonCompleteTravelerIdentification: Continuer
+hhMembers16Plus:
+    none: Aucune personne
+errors:
+    NoneSelectedWithMembers: >-
+        Sélectionnez "Aucune personne" seulement si aucun membre de votre ménage n'a
+        effectué de déplacement longue distance.

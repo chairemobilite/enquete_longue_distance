@@ -7,6 +7,45 @@ import * as defaultInputBase from 'evolution-frontend/lib/components/inputs/defa
 import { defaultConditional } from 'evolution-common/lib/services/widgets/conditionals/defaultConditional';
 import * as WidgetConfig from 'evolution-common/lib/services/questionnaire/types';
 import * as validations from 'evolution-common/lib/services/widgets/validations/validations';
+import * as choices from '../../common/choices';
+import * as customConditionals from '../../common/customConditionals';
+import * as customWidgets from './customWidgets';
+import * as customChoices from './customChoices';
+import * as customValidations from '../../common/customValidations';
+import * as customLabels from '../../common/customLabels';
+
+export const journeyIntroText: WidgetConfig.TextWidgetConfig = {
+    ...defaultInputBase.infoTextBase,
+    path: 'path',
+    containsHtml: true,
+    text: customLabels.journeyIntroTextLabel,
+    conditional: defaultConditional
+};
+
+export const personDidLongDistanceTripsInDateRangeSizeOne: WidgetConfig.InputRadioType = {
+    ...defaultInputBase.inputRadioBase,
+    path: 'household.personDidLongDistanceTripsInDateRangeSizeOne',
+    twoColumns: false,
+    containsHtml: true,
+    label: customLabels.personDidLongDistanceTripsSizeOne,
+    choices: choices.yesNo,
+    conditional: customConditionals.hhMembers16PlusSizeOneCustomConditional,
+    validations: validations.requiredValidation
+};
+
+export const personsWithLongDistanceTripsInDateRange: WidgetConfig.InputCheckboxType = {
+    ...defaultInputBase.inputCheckboxBase,
+    path: 'household.personsWithLongDistanceTripsInDateRange',
+    twoColumns: false,
+    containsHtml: true,
+    label: customLabels.personsWithLongDistanceTrips,
+    choices: customChoices.hhMembers16PlusOrNoneCustomChoices,
+    conditional: customConditionals.hhMembers16PlusSizeMoreThanOneCustomConditional,
+    validations: customValidations.noneCheckedAloneCustomValidation
+};
+
+// Custom because it is a map around the home
+export const householdLongDistanceIntroMap = customWidgets.householdLongDistanceIntroMap;
 
 export const buttonCompleteTravelerIdentification: WidgetConfig.ButtonWidgetConfig = {
     ...defaultInputBase.buttonNextBase,

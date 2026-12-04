@@ -8,7 +8,9 @@ import * as odSurveyHelper from 'evolution-common/lib/services/odSurvey/helpers'
 import { widgetsNames } from './widgetsNames';
 import SectionTemplate from './template';
 import appConfig from 'evolution-frontend/lib/config/application.config';
-import { isSectionCompleted } from 'evolution-common/lib/services/questionnaire/sections/navigationHelpers';
+import { randomInArray } from 'chaire-lib-common/lib/utils/RandomUtils';
+import { getPersonsWithLongDistanceTrips } from '../../common/helper';
+import { getResponse } from 'evolution-common/lib/utils/helpers';
 
 appConfig.templateMapping['journeysSection'] = SectionTemplate;
 
@@ -31,13 +33,20 @@ export const sectionConfig: SectionConfig = {
     // Do some actions before the section is loaded
     // Allow to click on the section menu
     enableConditional: function (interview) {
-        // FIXME Implement correctly
-        return isSectionCompleted({ interview, sectionName: previousSectionName });
+        // Enabled if the question about travelers is answered
+        const personsWithLdTrips = getPersonsWithLongDistanceTrips(interview);
+        return personsWithLdTrips !== undefined;
     },
     // Determine if the current section is completed
     completionConditional: function (interview) {
-        // FIXME Implement correctly
+        // Complete when all declared journeys are complete and valid
+        // FIXME Implement
         return true;
+    },
+    isSectionVisible: (interview) => {
+        // Visible only if there are persons who did long distance travel
+        const personsWithLdTrips = getPersonsWithLongDistanceTrips(interview);
+        return Array.isArray(personsWithLdTrips) && personsWithLdTrips.length > 0;
     }
     // FIXME Implement the journey block
     /* repeatedBlock: {

@@ -4,4 +4,10 @@
 
 import { SectionConfig } from 'evolution-common/lib/services/questionnaire/types';
 
-export const widgetsNames: SectionConfig['widgets'] = ['buttonCompleteTravelerIdentification'];
+export const widgetsNames: SectionConfig['widgets'] = [
+    'journeyIntroText',
+    'personDidLongDistanceTripsInDateRangeSizeOne',
+    'personsWithLongDistanceTripsInDateRange',
+    'householdLongDistanceIntroMap',
+    'buttonCompleteTravelerIdentification'
+];

@@ -113,3 +113,51 @@ export const isWorker = (person: Person) => {
     }
     return ['fullTimeWorker', 'partTimeWorker', 'workerAndStudent'].includes(person.occupation);
 };
+
+export const getInterviewableLongDistancePersons = (interview: UserInterviewAttributes) =>
+    odSurveyHelper.getPersonsArray({ interview }).filter((person) => person.age >= config.ages.householdMinimumAge);
+
+/**
+ * Get the household members who did long distance trips in the period.
+ * Undefined if the questions are not answered or the answers are out of date
+ *
+ * @param interview The interview
+ * @returns The household members with long distance trips in period,
+ * can be empty. Undefined if the questions are unanswered
+ */
+export const getPersonsWithLongDistanceTrips = (interview: UserInterviewAttributes): Person[] | undefined => {
+    const candidates = getInterviewableLongDistancePersons(interview);
+    if (candidates.length === 1) {
+        const personDidLongDistanceTrip = getResponse(
+            interview,
+            'household.personDidLongDistanceTripsInDateRangeSizeOne'
+        );
+        return personDidLongDistanceTrip === 'yes' ? candidates : personDidLongDistanceTrip === 'no' ? [] : undefined;
+    }
+
+    // Return the persons who did long distance trips
+    const personUuidsWithLongDistanceTrips = getResponse(
+        interview,
+        'household.personsWithLongDistanceTripsInDateRange',
+        null
+    );
+    if (!Array.isArray(personUuidsWithLongDistanceTrips)) {
+        // Question is unanswered or badly answered
+        return undefined;
+    }
+
+    // Return empty array no one did trips
+    if (personUuidsWithLongDistanceTrips.length === 1 && personUuidsWithLongDistanceTrips[0] === 'none') {
+        return [];
+    }
+
+    // Make sure the answered persons are among the candidates. If the count
+    // does not match, the answer may be outdated, return undefined to make sure
+    // it is asked again.
+    const personsWithLongDistanceTrips = candidates.filter((person) =>
+        personUuidsWithLongDistanceTrips.includes(person._uuid)
+    );
+    return personsWithLongDistanceTrips.length === personUuidsWithLongDistanceTrips.length
+        ? personsWithLongDistanceTrips
+        : undefined;
+};

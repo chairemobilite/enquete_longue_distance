@@ -215,6 +215,16 @@ Continuer
 
 Section: Identification des voyageurs
 
+Les questions suivantes portent sur la période de référence du {{startDate}} au {{endDate}}
+
+Avez-vous effectué au moins un déplacement à plus de 40km de votre lieu de domicile (zone à l’extérieur du cercle) entre le {{startDate}} et le {{endDate}} pour des raisons autres que de vous rendre à votre lieu principal de travail ou d’études?
+- Oui
+- Non
+
+Sélectionner tous les membres de votre ménage ayant effectué au moins un déplacement à plus de 40 km de votre lieu de domicile (zone à l’extérieur du cercle) entre le {{startDate}} et le {{endDate}}.
+Ne considérer que les déplacements effectués pour des raisons autres que se rendre à son lieu de travail principal ou d’études.
+
+
 Continuer
 
 

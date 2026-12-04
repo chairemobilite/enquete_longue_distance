@@ -2,4 +2,22 @@
 # The Evolution Generator is used to automate the creation of consistent, reliable code.
 # Any changes made to this file will be overwritten.
 
+journeyIntroText: >-
+    The following questions relate to the <strong>reference period from {{startDate}}
+    to {{endDate}}</strong>
+personDidLongDistanceTripsInDateRangeSizeOne: >-
+    Have you <strong>traveled more than 40km from your home</strong> (area outside
+    the circle) between {{startDate}} and {{endDate}} for reasons other than going
+    to your main workplace or school?
+personsWithLongDistanceTripsInDateRange: >-
+    Indicate which members of your household made at least one <strong>trip outside
+    your home area</strong> (outside the 40 km-radius circle), between {{startDate}}
+    and {{endDate}}.<br />Only consider trips for reasons other than going to their
+    main workplace or school.
 buttonCompleteTravelerIdentification: Continue
+hhMembers16Plus:
+    none: None
+errors:
+    NoneSelectedWithMembers: >-
+        Select "None" only if no member of your household has made a long distance
+        trip.
