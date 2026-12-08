@@ -4,4 +4,11 @@
 
 import { SectionConfig } from 'evolution-common/lib/services/questionnaire/types';
 
-export const widgetsNames: SectionConfig['widgets'] = ['buttonCompleteJourneys'];
+export const widgetsNames: SectionConfig['widgets'] = [
+    'journeysIntro',
+    'journeysGroup',
+    'journeyAdd',
+    'buttonCompleteJourneys'
+];
+
+export const journeysGroupWidgetsNames: SectionConfig['widgets'] = ['journeyTitle', 'journeyEdit', 'journeyDelete'];

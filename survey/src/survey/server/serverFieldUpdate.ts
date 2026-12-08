@@ -7,6 +7,8 @@ import participantsDbQueries from 'evolution-backend/lib/models/participants.db.
 import { eightDigitsAccessCodeFormatter } from 'evolution-common/lib/utils/formatters';
 import { InterviewAttributes } from 'evolution-common/lib/services/questionnaire/types';
 import { postalCodeValidation } from 'evolution-common/lib/services/widgets/validations/validations';
+import { getPersonsWithLongDistanceTrips } from '../common/commonHelpers';
+import { randomInArray } from 'chaire-lib-common/lib/utils/RandomUtils';
 
 // *** Code for the home address prefill **
 const HOME_ADDRESS_KEY = 'home.address';
@@ -72,6 +74,42 @@ const setDateRangeIfNotSet = (interview) => {
         return { [`${LONG_DISTANCE_TRIP_RANGE_FIELD}`]: [range.start, range.end] };
     }
     return {};
+};
+
+const initializeJourneysIfRequired = (interview: InterviewAttributes) => {
+    // Get the persons who did long distance travel in the household
+    // FIXME Move this on the server isntead
+    const selectedPersonId = getResponse(interview, '_activePersonId', null);
+    const personsWithLdTrips = getPersonsWithLongDistanceTrips(interview);
+
+    if (personsWithLdTrips === undefined || personsWithLdTrips.length === 0) {
+        throw new Error(
+            'initializeJourneysIfRequired: error getting persons with long distance trips, undefined answer'
+        );
+    }
+
+    // If the active person did long distance trips, return without changes
+    if (
+        typeof selectedPersonId === 'string' &&
+        personsWithLdTrips.some((person) => person._uuid === selectedPersonId)
+    ) {
+        return {};
+    }
+
+    // Pick a random person among those who did long distance trips
+    const selectedPerson = randomInArray(personsWithLdTrips);
+    // Set the active person ID and initialize their journeys
+    const responseContent = {
+        _activePersonId: selectedPerson._uuid,
+        [`household.persons.${selectedPerson._uuid}.journeys`]: {}
+    };
+
+    // If there was a previous person who did not do trips, delete the person's journeys
+    if (typeof selectedPersonId === 'string') {
+        responseContent[`household.persons.${selectedPersonId}.journeys`] = undefined;
+    }
+
+    return responseContent;
 };
 
 export default [
@@ -155,6 +193,15 @@ export default [
                 // is a hack to hook on a field that is updated right after a new
                 // login/access
                 const responseContent = setDateRangeIfNotSet(interview);
+
+                if (Array.isArray(value)) {
+                    const lastAction = value[value.length - 1];
+                    // If entering the journeys section, see if we need to initialize the journeys for a random person
+                    if (lastAction.section === 'journeys') {
+                        const journeyResponses = initializeJourneysIfRequired(interview);
+                        Object.assign(responseContent, journeyResponses);
+                    }
+                }
                 return responseContent;
             } catch (error) {
                 console.error('error evaluating if the assigned day needs to be modified', error);

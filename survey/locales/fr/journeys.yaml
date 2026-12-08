@@ -2,4 +2,50 @@
 # The Evolution Generator is used to automate the creation of consistent, reliable code.
 # Any changes made to this file will be overwritten.
 
+journeysIntro: >-
+    Nous allons vous demander de localiser les lieux principaux où est allé.e {{nickname}}
+    <strong>à plus de 40km de votre domicile</strong>, entre le {{startDate}} et le
+    {{endDate}}.<br /><span class="_pale _oblique">Ne considérer que les déplacements
+    effectués pour des raisons autres que se rendre au lieu de travail ou d’études
+    principal.</span>
+journeysIntro_male: >-
+    Nous allons vous demander de localiser les lieux principaux où est allé {{nickname}}
+    <strong>à plus de 40km de votre domicile</strong>, entre le {{startDate}} et le
+    {{endDate}}.<br /><span class="_pale _oblique">Ne considérer que les déplacements
+    effectués pour des raisons autres que se rendre au lieu de travail ou d’études
+    principal.</span>
+journeysIntro_female: >-
+    Nous allons vous demander de localiser les lieux principaux où est allée {{nickname}}
+    <strong>à plus de 40km de votre domicile</strong>, entre le {{startDate}} et le
+    {{endDate}}.<br /><span class="_pale _oblique">Ne considérer que les déplacements
+    effectués pour des raisons autres que se rendre au lieu de travail ou d’études
+    principal.</span>
+journeysIntro_one: >-
+    Nous allons vous demander de localiser les lieux principaux où vous êtes allé.e
+    <strong>à plus de 40km de votre domicile</strong>, entre le {{startDate}} et le
+    {{endDate}}.<br /><span class="_pale _oblique">Ne considérer que les déplacements
+    effectués pour des raisons autres que se rendre au lieu de travail ou d’études
+    principal.</span>
+journeysIntro_male_one: >-
+    Nous allons vous demander de localiser les lieux principaux où vous êtes allé
+    <strong>à plus de 40km de votre domicile</strong>, entre le {{startDate}} et le
+    {{endDate}}.<br /><span class="_pale _oblique">Ne considérer que les déplacements
+    effectués pour des raisons autres que se rendre au lieu de travail ou d’études
+    principal.</span>
+journeysIntro_female_one: >-
+    Nous allons vous demander de localiser les lieux principaux où vous êtes allée
+    <strong>à plus de 40km de votre domicile</strong>, entre le {{startDate}} et le
+    {{endDate}}.<br /><span class="_pale _oblique">Ne considérer que les déplacements
+    effectués pour des raisons autres que se rendre au lieu de travail ou d’études
+    principal.</span>
+journeyTitle: >-
+    Séjour longue distance {{sequence}} • <strong>{{mainPlaceName}}</strong> • {{journeyStartDate}}
+    - {{journeyEndDate}}
+journeyEdit: Modifier ce déplacement longue distance
+journeyDelete: Supprimer ce déplacement longue distance
+journeyAdd: Ajouter le prochain déplacement à plus de 40 km du domicile
 buttonCompleteJourneys: Tous les séjours à plus de 40 km du domicile ont été ajoutés
+journeyGroupTitle: Séjours longue distance
+journeyDeleteConfirm: >-
+    Voulez-vous supprimer ce séjour à {{mainPlaceName}} du {{journeyStartDate}} au
+    {{journeyEndDate}}

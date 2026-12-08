@@ -12,8 +12,8 @@ personDidLongDistanceTripsInDateRangeSizeOne: >-
 personsWithLongDistanceTripsInDateRange: >-
     Indicate which members of your household made at least one <strong>trip outside
     your home area</strong> (outside the 40 km-radius circle), between {{startDate}}
-    and {{endDate}}.<br />Only consider trips for reasons other than going to their
-    main workplace or school.
+    and {{endDate}}.<br /><span class="_pale _oblique">Only consider trips for reasons
+    other than going to their main workplace or school.</span>
 buttonCompleteTravelerIdentification: Continue
 hhMembers16Plus:
     none: None

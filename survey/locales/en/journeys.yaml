@@ -2,4 +2,24 @@
 # The Evolution Generator is used to automate the creation of consistent, reliable code.
 # Any changes made to this file will be overwritten.
 
+journeysIntro: >-
+    We will ask you to localize the places {{nickname}} went to <strong>at more than
+    40km from the home</strong> between {{startDate}} and {{endDate}}.<br /><span
+    class="_pale _oblique">Only declare trips done for reasons other than going to
+    the main work or school place</span>
+journeysIntro_one: >-
+    We will ask you to localize the places you went to <strong>at more than 40km from
+    your home</strong> between {{startDate}} and {{endDate}}.<br /><span class="_pale
+    _oblique">Only declare trips done for reasons other than going to the main work
+    or school place</span>
+journeyTitle: >-
+    Long distance trip {{sequence}} • <strong>{{mainPlaceName}}</strong> • {{journeyStartDate}}
+    - {{journeyEndDate}}
+journeyEdit: Edit this long distance trip
+journeyDelete: Delete this long distance trip
+journeyAdd: Add the next trip more than 40km from home
 buttonCompleteJourneys: All journeys more than 40km from home have been added
+journeyGroupTitle: Long distance journeys
+journeyDeleteConfirm: >-
+    Do you want to delete this journey to  {{mainPlaceName}} from {{journeyStartDate}}
+    to {{journeyEndDate}}

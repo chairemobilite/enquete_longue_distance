@@ -356,6 +356,23 @@ Only consider trips for reasons other than going to their main workplace or scho
 ""
 ""
 ""
+Section,Journeys
+Abbreviation,pt_
+""
+Field,journeyEdit
+Question type,Custom input
+Question,Edit this long distance trip
+""
+Field,journeyDelete
+Question type,Custom input
+Question,Delete this long distance trip
+""
+Field,journeyAdd
+Question type,Custom input
+Question,Add the next trip more than 40km from home
+""
+""
+""
 Section,End
 Abbreviation,e_
 ""

@@ -3,14 +3,47 @@
 // Any changes made to this file will be overwritten.
 
 import { TFunction } from 'i18next';
+import _escape from 'lodash/escape';
 import * as defaultInputBase from 'evolution-frontend/lib/components/inputs/defaultInputBase';
 import { defaultConditional } from 'evolution-common/lib/services/widgets/conditionals/defaultConditional';
 import * as WidgetConfig from 'evolution-common/lib/services/questionnaire/types';
 import * as validations from 'evolution-common/lib/services/widgets/validations/validations';
+import * as odSurveyHelpers from 'evolution-common/lib/services/odSurvey/helpers';
+import * as customConditionals from '../../common/customConditionals';
+import * as customWidgets from './customWidgets';
+import * as customLabels from '../../common/customLabels';
+
+export const journeysIntro: WidgetConfig.TextWidgetConfig = {
+    ...defaultInputBase.infoTextBase,
+    path: 'journeysIntro',
+    containsHtml: true,
+    text: customLabels.journeysIntroLabel,
+    conditional: defaultConditional
+};
+
+// Custom because it is a group config
+export const journeysGroup = customWidgets.journeysGroup;
+
+export const journeyTitle: WidgetConfig.TextWidgetConfig = {
+    ...defaultInputBase.infoTextBase,
+    path: 'journeyTitle',
+    containsHtml: true,
+    text: customLabels.journeyTitleLabel,
+    conditional: defaultConditional
+};
+
+// Custom because it is a button with specific action
+export const journeyEdit = customWidgets.journeyEdit;
+
+// Custom because it is a button with specific action
+export const journeyDelete = customWidgets.journeyDelete;
+
+// Custom because it is a button with specific action
+export const journeyAdd = customWidgets.journeyAdd;
 
 export const buttonCompleteJourneys: WidgetConfig.ButtonWidgetConfig = {
     ...defaultInputBase.buttonNextBase,
     path: 'buttonCompleteJourneys',
     label: (t: TFunction) => t('journeys:buttonCompleteJourneys'),
-    conditional: defaultConditional
+    conditional: customConditionals.hasAtLeastOneJourneyCustomConditional
 };

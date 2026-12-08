@@ -7,6 +7,7 @@ import * as householdWidgets from './sections/household/widgets';
 import * as longDistanceWidgets from './sections/longDistance/widgets';
 import * as travelerIdentificationWidgets from './sections/travelerIdentification/widgets';
 import * as journeysWidgets from './sections/journeys/widgets';
+import * as journeyEditWidgets from './sections/journeyEdit/widgets';
 import * as endWidgets from './sections/end/widgets';
 import * as completedWidgets from './sections/completed/widgets';
 
@@ -20,6 +21,7 @@ const sectionsWidgets = [
     longDistanceWidgets,
     travelerIdentificationWidgets,
     journeysWidgets,
+    journeyEditWidgets,
     endWidgets,
     completedWidgets
 ];

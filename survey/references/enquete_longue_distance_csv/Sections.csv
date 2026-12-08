@@ -4,5 +4,6 @@ household,hh_,Ménage,Household,TRUE,FALSE,TRUE,
 longDistance,ld_,Déplacements longue distance,Long distance trips,TRUE,FALSE,FALSE,
 travelerIdentification,ti_,Identification des voyageurs,Traveler identification,FALSE,FALSE,FALSE,longDistance
 journeys,pt_,Séjours,Journeys,FALSE,TRUE,FALSE,longDistance
+journeyEdit,je_,Édition de séjour,Journey edit,FALSE,FALSE,FALSE,longDistance
 end,e_,Fin,End,TRUE,FALSE,FALSE,
 completed,c_,Questionnaire complété,Survey completed,FALSE,FALSE,FALSE,end

@@ -3,7 +3,7 @@ import { Person, WidgetConditional } from 'evolution-common/lib/services/questio
 import * as surveyHelper from 'evolution-common/lib/utils/helpers';
 import * as odSurveyHelper from 'evolution-common/lib/services/odSurvey/helpers';
 import { checkConditionals } from 'evolution-common/lib/services/widgets/conditionals/checkConditionals';
-import { getInterviewableLongDistancePersons } from './helper';
+import { getInterviewableLongDistancePersons } from './commonHelpers';
 import { isStudentFromEnrolled } from './customHelpers';
 
 const isSchoolEnrolledTrueValues = [
@@ -109,4 +109,10 @@ export const hhMembers16PlusSizeOneCustomConditional: WidgetConditional = (inter
 export const hhMembers16PlusSizeMoreThanOneCustomConditional: WidgetConditional = (interview) => {
     const personCount = getInterviewableLongDistancePersons(interview);
     return [personCount.length >= 2, null];
+};
+
+export const hasAtLeastOneJourneyCustomConditional: WidgetConditional = (interview) => {
+    const activePerson = odSurveyHelper.getActivePerson({ interview });
+    const journeys = odSurveyHelper.getJourneysArray({ person: activePerson });
+    return journeys.length > 0;
 };

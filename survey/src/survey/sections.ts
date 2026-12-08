@@ -8,6 +8,7 @@ import householdConfigs from './sections/household/sectionConfigs';
 import longDistanceConfigs from './sections/longDistance/sectionConfigs';
 import travelerIdentificationConfigs from './sections/travelerIdentification/sectionConfigs';
 import journeysConfigs from './sections/journeys/sectionConfigs';
+import journeyEditConfigs from './sections/journeyEdit/sectionConfigs';
 import endConfigs from './sections/end/sectionConfigs';
 import completedConfigs from './sections/completed/sectionConfigs';
 
@@ -18,6 +19,7 @@ const sectionsConfigs: SurveySectionsConfig = {
     longDistance: longDistanceConfigs,
     travelerIdentification: travelerIdentificationConfigs,
     journeys: journeysConfigs,
+    journeyEdit: journeyEditConfigs,
     end: endConfigs,
     completed: completedConfigs
 };

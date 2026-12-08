@@ -1,7 +1,8 @@
 import { TFunction } from 'i18next';
 import { SectionConfig } from 'evolution-common/lib/services/questionnaire/types';
 import { widgetsNames } from './widgetsNames';
-import { getInterviewableLongDistancePersons, householdMembersSectionComplete } from '../../common/helper';
+import { householdMembersSectionComplete } from '../../common/helper';
+import { getInterviewableLongDistancePersons } from '../../common/commonHelpers';
 import { updateHouseholdSizeFromPersonCount } from '../../common/customHelpers';
 
 export const currentSectionName: string = 'longDistance';
