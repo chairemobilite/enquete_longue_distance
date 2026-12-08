@@ -231,7 +231,26 @@ Continuer
 
 Section: Séjours
 
+Nous allons vous demander de localiser les lieux principaux où est allé{{gender:/e/.e}} {{nickname}} à plus de 40km de votre domicile, entre le {{startDate}} et le {{endDate}}.
+Ne considérer que les déplacements effectués pour des raisons autres que se rendre au lieu de travail ou d’études principal.
+
+Séjour longue distance {{sequence}} • {{mainPlaceName}} • {{journeyStartDate}} - {{journeyEndDate}}
+
+Modifier ce déplacement longue distance
+
+Supprimer ce déplacement longue distance
+
+Ajouter le prochain déplacement à plus de 40 km du domicile
+
 Tous les séjours à plus de 40 km du domicile ont été ajoutés
+
+
+
+Section: Édition de séjour
+
+Séjour longue distance #{{sequence}} • {{mainPlaceName}} • {{journeyStartDate}} - {{journeyEndDate}}
+
+Compléter le déplacement
 
 
 

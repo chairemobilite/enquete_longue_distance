@@ -231,7 +231,26 @@ Continue
 
 Section: Journeys
 
+We will ask you to localize the places {{nickname}} went to at more than 40km from the home between {{startDate}} and {{endDate}}.
+Only declare trips done for reasons other than going to the main work or school place
+
+Long distance trip {{sequence}} • {{mainPlaceName}} • {{journeyStartDate}} - {{journeyEndDate}}
+
+Edit this long distance trip
+
+Delete this long distance trip
+
+Add the next trip more than 40km from home
+
 All journeys more than 40km from home have been added
+
+
+
+Section: Journey edit
+
+Long distance journey #{{sequence}} • {{mainPlaceName}} • {{journeyStartDate}} - {{journeyEndDate}}
+
+Complete this trip
 
 
 

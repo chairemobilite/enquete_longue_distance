@@ -2,7 +2,7 @@ import { TFunction } from 'i18next';
 import { isSectionCompleted } from 'evolution-common/lib/services/questionnaire/sections/navigationHelpers';
 import { SectionConfig } from 'evolution-common/lib/services/questionnaire/types';
 import { widgetsNames } from './widgetsNames';
-import { getInterviewableLongDistancePersons } from '../../common/helper';
+import { getInterviewableLongDistancePersons } from '../../common/commonHelpers';
 
 export const currentSectionName: string = 'travelerIdentification';
 const previousSectionName: SectionConfig['previousSection'] = 'longDistance';

@@ -13,9 +13,9 @@ personDidLongDistanceTripsInDateRangeSizeOne: >-
 personsWithLongDistanceTripsInDateRange: >-
     Sélectionner tous les membres de votre ménage ayant effectué au moins un <strong>déplacement
     à plus de 40 km de votre lieu de domicile</strong> (zone à l’extérieur du cercle)
-    entre le {{startDate}} et le {{endDate}}.<br />Ne considérer que les déplacements
-    effectués pour des raisons autres que se rendre à son lieu de travail principal
-    ou d’études.
+    entre le {{startDate}} et le {{endDate}}.<br /><span class="_pale _oblique">Ne
+    considérer que les déplacements effectués pour des raisons autres que se rendre
+    à son lieu de travail principal ou d’études.</span>
 buttonCompleteTravelerIdentification: Continuer
 hhMembers16Plus:
     none: Aucune personne

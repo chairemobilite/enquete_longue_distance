@@ -343,11 +343,49 @@ export const fillJourneysSectionTests = ({ context, householdSize }: CommonTestP
     // Progress bar test for journeys section
     testHelpers.sectionProgressBarTest({ context, sectionName: 'journeys', completionPercentage: 0 });
 
-    // Test nextbutton widget buttonCompleteJourneys
+    // Test infotext widget journeysIntro
+    testHelpers.waitTextVisible({ context, text: '?' });
+
+    // Test custom widget journeysGroup
+    // Implement custom test
+
+    // Test infotext widget journeyTitle
+    testHelpers.waitTextVisible({ context, text: '?' });
+
+    // Test custom widget journeyEdit
+    // Implement custom test
+
+    // Test custom widget journeyDelete
+    // Implement custom test
+
+    // Test custom widget journeyAdd
+    // Implement custom test
+
+    // Test nextbutton widget buttonCompleteJourneys with conditional hasAtLeastOneJourneyCustomConditional
+    /* @link file://./../src/survey/common/conditionals.tsx */
+    testHelpers.inputVisibleTest({ context, path: 'buttonCompleteJourneys', isVisible: true });
     testHelpers.inputNextButtonTest({ context, text: '?', nextPageUrl: '?' });
 
     // Verify the journeys navigation is completed
     testHelpers.verifyNavBarButtonStatus({ context, buttonText: 'journeys', buttonStatus: 'completed', isDisabled: false });
+};
+
+/********** Tests Journeyedit section **********/
+export const fillJourneyeditSectionTests = ({ context, householdSize }: CommonTestParametersModify) => {
+    // Verify the journeyEdit navigation is active
+    testHelpers.verifyNavBarButtonStatus({ context, buttonText: 'journeyEdit', buttonStatus: 'active', isDisabled: false });
+
+    // Progress bar test for journeyEdit section
+    testHelpers.sectionProgressBarTest({ context, sectionName: 'journeyEdit', completionPercentage: 0 });
+
+    // Test infotext widget journeyTitleTmp
+    testHelpers.waitTextVisible({ context, text: '?' });
+
+    // Test nextbutton widget ButtonCompleteCurrentJourney
+    testHelpers.inputNextButtonTest({ context, text: '?', nextPageUrl: '?' });
+
+    // Verify the journeyEdit navigation is completed
+    testHelpers.verifyNavBarButtonStatus({ context, buttonText: 'journeyEdit', buttonStatus: 'completed', isDisabled: false });
 };
 
 /********** Tests End section **********/
