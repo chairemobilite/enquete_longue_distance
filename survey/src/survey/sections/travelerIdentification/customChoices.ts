@@ -2,7 +2,7 @@ import { TFunction } from 'i18next';
 
 import { getPersonIdentificationString } from 'evolution-common/lib/services/odSurvey/helpers';
 import { InputCheckboxType } from 'evolution-common/lib/services/questionnaire/types';
-import { getInterviewableLongDistancePersons } from '../../common/helper';
+import { getInterviewableLongDistancePersons } from '../../common/commonHelpers';
 
 export const hhMembers16PlusOrNoneCustomChoices: InputCheckboxType['choices'] = (interview) => {
     const choices = getInterviewableLongDistancePersons(interview).map((person) => ({
