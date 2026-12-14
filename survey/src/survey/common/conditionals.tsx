@@ -513,3 +513,84 @@ export const madeLongDistanceTripsConditional: WidgetConditional = (interview) =
         ]
     });
 };
+
+export const journeyHasDepartureDate: WidgetConditional = (interview, path) => {
+    const currentPersonId = odSurveyHelpers.getCurrentPersonId({ interview, path }); // Get the current person id
+    const currentJourneyId = odSurveyHelpers.getCurrentJourneyId({ interview, path }); // Get the current journey id
+    return checkConditionals({
+        interview,
+        conditionals: [
+            {
+                path: `household.persons.${currentPersonId}.journeys.${currentJourneyId}.departureDate`,
+                comparisonOperator: '!==',
+                value: null
+            }
+        ]
+    });
+};
+
+export const journeyHasNightsAwayFromHome: WidgetConditional = (interview, path) => {
+    const currentPersonId = odSurveyHelpers.getCurrentPersonId({ interview, path }); // Get the current person id
+    const currentJourneyId = odSurveyHelpers.getCurrentJourneyId({ interview, path }); // Get the current journey id
+    return checkConditionals({
+        interview,
+        conditionals: [
+            {
+                path: `household.persons.${currentPersonId}.journeys.${currentJourneyId}.structure`,
+                comparisonOperator: '===',
+                value: 'multiDaySamePlace'
+            },
+            {
+                logicalOperator: '||',
+                path: `household.persons.${currentPersonId}.journeys.${currentJourneyId}.structure`,
+                comparisonOperator: '===',
+                value: 'multiDaySplit'
+            }
+        ]
+    });
+};
+
+export const wasJourneyRepeated: WidgetConditional = (interview, path) => {
+    const currentPersonId = odSurveyHelpers.getCurrentPersonId({ interview, path }); // Get the current person id
+    const currentJourneyId = odSurveyHelpers.getCurrentJourneyId({ interview, path }); // Get the current journey id
+    return checkConditionals({
+        interview,
+        conditionals: [
+            {
+                path: `household.persons.${currentPersonId}.journeys.${currentJourneyId}.isRepeated`,
+                comparisonOperator: '===',
+                value: 'yes'
+            }
+        ]
+    });
+};
+
+export const journeyActivityIsSet: WidgetConditional = (interview, path) => {
+    const currentPersonId = odSurveyHelpers.getCurrentPersonId({ interview, path }); // Get the current person id
+    const currentJourneyId = odSurveyHelpers.getCurrentJourneyId({ interview, path }); // Get the current journey id
+    return checkConditionals({
+        interview,
+        conditionals: [
+            {
+                path: `household.persons.${currentPersonId}.journeys.${currentJourneyId}.activity`,
+                comparisonOperator: '!==',
+                value: null
+            }
+        ]
+    });
+};
+
+export const journeyIsMultiDaySplit: WidgetConditional = (interview, path) => {
+    const currentPersonId = odSurveyHelpers.getCurrentPersonId({ interview, path }); // Get the current person id
+    const currentJourneyId = odSurveyHelpers.getCurrentJourneyId({ interview, path }); // Get the current journey id
+    return checkConditionals({
+        interview,
+        conditionals: [
+            {
+                path: `household.persons.${currentPersonId}.journeys.${currentJourneyId}.structure`,
+                comparisonOperator: '===',
+                value: 'multiDaySplit'
+            }
+        ]
+    });
+};

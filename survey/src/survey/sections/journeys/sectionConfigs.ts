@@ -1,12 +1,9 @@
 import { TFunction } from 'i18next';
 import { SectionConfig } from 'evolution-common/lib/services/questionnaire/types';
-import * as odSurveyHelper from 'evolution-common/lib/services/odSurvey/helpers';
 import { widgetsNames } from './widgetsNames';
 import SectionTemplate from './template';
 import appConfig from 'evolution-frontend/lib/config/application.config';
-import { randomInArray } from 'chaire-lib-common/lib/utils/RandomUtils';
 import { getPersonsWithLongDistanceTrips, hasAllValidJourneys } from '../../common/commonHelpers';
-import { getResponse } from 'evolution-common/lib/utils/helpers';
 
 appConfig.templateMapping['journeysSection'] = SectionTemplate;
 
@@ -20,8 +17,8 @@ export const sectionConfig: SectionConfig = {
     nextSection: nextSectionName,
     title: (t: TFunction) => t('sectionConfigs:journeys.title'),
     navMenu: {
-        type: 'hidden',
-        parentSection: 'longDistance'
+        type: 'inNav',
+        menuName: (t: TFunction) => t('sectionConfigs:journeys.title')
     },
     // The template to fill is in the 'template.tsx' file of this section
     template: 'journeysSection',
@@ -31,7 +28,7 @@ export const sectionConfig: SectionConfig = {
     enableConditional: function (interview) {
         // Enabled if the question about travelers is answered
         const personsWithLdTrips = getPersonsWithLongDistanceTrips(interview);
-        return personsWithLdTrips !== undefined;
+        return personsWithLdTrips !== undefined && personsWithLdTrips.length > 0;
     },
     // Determine if the current section is completed
     isSectionCompleted: function (interview) {
@@ -50,7 +47,7 @@ export const sectionConfig: SectionConfig = {
         skipSelectionInNaturalFlow: false,
         activeSurveyObjectPath: '_activeJourneyId',
         pathPrefix: 'journey',
-        sections: ['journeyEdit'],
+        sections: ['journeyStructure', 'journeyPlaces', 'journeyModes'],
         isIterationValid: (interview, iterationContext) => {
             // FIXME Determine the rules for a valid long distance trip
             return true;

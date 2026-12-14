@@ -373,6 +373,92 @@ Question,Ajouter le prochain déplacement à plus de 40 km du domicile
 ""
 ""
 ""
+Section,Structure du séjour
+Abréviation,js_
+""
+Champ,departureDate
+Type de question,Champ personnalisé
+Question,Date de départ du domicile
+""
+Champ,departurePeriod
+Type de question,Bouton radio
+Question,Moment du départ du domicile
+Valeurs,"night : Nuit
+morning : Matin
+noon : Midi
+afternoon : Après-midi
+evening : Soirée"
+""
+Champ,structure
+Type de question,Bouton radio
+Question,Type de séjour
+Valeurs,"singleDay : Aller-retour dans la même journée (aucune nuitée hors du domicile)
+multiDaySamePlace : Séjour avec une ou plusieurs nuitée(s) au même endroit
+multiDaySplit : Séjour itinérant / découpé (nuitées passées à différents endroits)"
+""
+Champ,overnightCount
+Type de question,Champ numérique
+Conditionnel,journeyHasNightsAwayFromHomeWithDefaultValueCustomConditional
+Question,Nombre total de nuitées passées hors du domicile
+""
+""
+""
+Section,Lieux du séjour
+Abréviation,jp_
+""
+Champ,activity
+Type de question,Bouton radio
+Question,Quel était le motif principal de ce déplacement?
+""
+Champ,householdMembersInJourney
+Type de question,Bouton radio numérique
+Conditionnel,hasHouseholdSize2OrMoreConditional : hh_size >= 2
+Question,Nombre de personnes du ménage effectuant le séjour (incluant vous-mêmes)
+Valeurs,"Min : 1
+Max : household.size"
+""
+Champ,visitedPlaces
+Type de question,Champ personnalisé
+Conditionnel,journeyActivityIsSet : ${currentJourney}.activity !== null
+Question,Municipalité des nuitées
+""
+Champ,name
+Type de question,Champ personnalisé
+Question,Description du lieu
+""
+Champ,geography
+Type de question,Champ personnalisé
+Question,"Veuillez positionner le lieu sur la carte
+Naviguez, zoomez, et cliquez sur la carte pour localiser le lieu. Une fois localisé, vous pourrez déplacer le point pour davantage de précision. Vous pouvez également chercher le lieu en utilisant le nom ou l'adresse avec le bouton ci-dessous."
+""
+""
+""
+Section,Modes du séjour
+Abréviation,jm_
+""
+Champ,mode
+Type de question,Bouton radio
+Question,Mode de transport complémentaire
+""
+Champ,otherModeUsed
+Type de question,Bouton radio
+Question,D’autres modes de transport ont-ils été utilisés durant le séjour?
+Valeurs,"yes : Oui
+no : Non"
+""
+Champ,isRepeated
+Type de question,Bouton radio
+Question,"Ce séjour s’est-il répété à l’identique (mêmes destination, activité et accompagnement) au moins une autre fois au cours de la période de {{startDate}} à {{endDate}}?"
+Valeurs,"no : Non, c’était un déplacement unique
+yes : Oui"
+""
+Champ,repeatedCount
+Type de question,Champ numérique
+Conditionnel,wasJourneyRepeated : ${currentJourney}.isRepeated === yes
+Question,Indiquer le nombre total de fois où ce même trajet a été fait:
+""
+""
+""
 Section,Fin
 Abréviation,e_
 ""

@@ -373,6 +373,92 @@ Question,Add the next trip more than 40km from home
 ""
 ""
 ""
+Section,Journey structure
+Abbreviation,js_
+""
+Field,departureDate
+Question type,Custom input
+Question,Home departure date
+""
+Field,departurePeriod
+Question type,Radio input
+Question,Home departure period
+Values,"night : Night
+morning : Morning
+noon : Noon
+afternoon : Afternoon
+evening : Evening"
+""
+Field,structure
+Question type,Radio input
+Question,Journey type
+Values,"singleDay : Same-day round trip (no overnight stay away from home)
+multiDaySamePlace : Stay with one or more overnight stays in the same place
+multiDaySplit : Touring / multi-stop stay (overnight stays in different places)"
+""
+Field,overnightCount
+Question type,Number input
+Conditional,journeyHasNightsAwayFromHomeWithDefaultValueCustomConditional
+Question,Total number of nights spent away from home
+""
+""
+""
+Section,Journey places
+Abbreviation,jp_
+""
+Field,activity
+Question type,Radio input
+Question,What was the main motive of this journey?
+""
+Field,householdMembersInJourney
+Question type,Radio number input
+Conditional,hasHouseholdSize2OrMoreConditional : hh_size >= 2
+Question,Number of household members on this journey (including yourself)
+Values,"Min : 1
+Max : household.size"
+""
+Field,visitedPlaces
+Question type,Custom input
+Conditional,journeyActivityIsSet : ${currentJourney}.activity !== null
+Question,Nights away municipalities
+""
+Field,name
+Question type,Custom input
+Question,Location description
+""
+Field,geography
+Question type,Custom input
+Question,"Please locate this place on the map
+Pan, zoom and click on map. Once a pin icon has been dropped, you will be able to drag the icon to specify a more precise location. You can also search for a place using its name or address with the button below."
+""
+""
+""
+Section,Journey modes
+Abbreviation,jm_
+""
+Field,mode
+Question type,Radio input
+Question,Additional mode of transport
+""
+Field,otherModeUsed
+Question type,Radio input
+Question,Were other modes of transport used during this journey?
+Values,"yes : Yes
+no : No"
+""
+Field,isRepeated
+Question type,Radio input
+Question,"Was this journey repeated identically (same destination, activity, companions) at least one more time between {{startDate}} and {{endDate}}?"
+Values,"no : No, it was a single journey
+yes : Yes"
+""
+Field,repeatedCount
+Question type,Number input
+Conditional,wasJourneyRepeated : ${currentJourney}.isRepeated === yes
+Question,Indicate how many times this journey was made:
+""
+""
+""
 Section,End
 Abbreviation,e_
 ""

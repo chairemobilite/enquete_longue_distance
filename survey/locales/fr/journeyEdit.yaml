@@ -2,7 +2,9 @@
 # The Evolution Generator is used to automate the creation of consistent, reliable code.
 # Any changes made to this file will be overwritten.
 
-journeyTitleTmp: >-
-    Séjour longue distance #{{sequence}} • <strong>{{mainPlaceName}}</strong> • {{journeyStartDate}}
-    - {{journeyEndDate}}
+journeyEditTitle: 'Séjour longue distance #{{sequence}}'
+journeyDepartureDate: Date de départ du domicile
+journeyDeparturePeriod: Moment du départ du domicile
+journeyStructure: Type de séjour
+journeyNightsAway: Nombre total de nuitées passées hors du domicile
 ButtonCompleteCurrentJourney: Compléter le déplacement

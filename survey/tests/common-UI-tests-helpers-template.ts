@@ -370,22 +370,120 @@ export const fillJourneysSectionTests = ({ context, householdSize }: CommonTestP
     testHelpers.verifyNavBarButtonStatus({ context, buttonText: 'journeys', buttonStatus: 'completed', isDisabled: false });
 };
 
-/********** Tests Journeyedit section **********/
-export const fillJourneyeditSectionTests = ({ context, householdSize }: CommonTestParametersModify) => {
-    // Verify the journeyEdit navigation is active
-    testHelpers.verifyNavBarButtonStatus({ context, buttonText: 'journeyEdit', buttonStatus: 'active', isDisabled: false });
+/********** Tests Journeystructure section **********/
+export const fillJourneystructureSectionTests = ({ context, householdSize }: CommonTestParametersModify) => {
+    // Verify the journeyStructure navigation is active
+    testHelpers.verifyNavBarButtonStatus({ context, buttonText: 'journeyStructure', buttonStatus: 'active', isDisabled: false });
 
-    // Progress bar test for journeyEdit section
-    testHelpers.sectionProgressBarTest({ context, sectionName: 'journeyEdit', completionPercentage: 0 });
+    // Progress bar test for journeyStructure section
+    testHelpers.sectionProgressBarTest({ context, sectionName: 'journeyStructure', completionPercentage: 0 });
 
-    // Test infotext widget journeyTitleTmp
+    // Test custom widget singleJourneyGroup
+    // Implement custom test
+
+    // Test infotext widget journeyEditTitle
     testHelpers.waitTextVisible({ context, text: '?' });
 
-    // Test nextbutton widget ButtonCompleteCurrentJourney
+    // Test custom widget journeyDepartureDate
+    // Implement custom test
+
+    // Test radio widget journeyDeparturePeriod with choices departurePeriodsChoices
+    /* @link file://./../src/survey/common/choices.tsx */
+    testHelpers.inputRadioTest({ context, path: '?.departurePeriod', value: '?' });
+
+    // Test radio widget journeyStructure with choices journeyStructureChoices
+    /* @link file://./../src/survey/common/choices.tsx */
+    testHelpers.inputRadioTest({ context, path: '?.structure', value: '?' });
+
+    // Test number widget journeyNightsAway with conditional journeyHasNightsAwayFromHomeWithDefaultValueCustomConditional
+    /* @link file://./../src/survey/common/conditionals.tsx */
+    testHelpers.inputVisibleTest({ context, path: '?.overnightCount', isVisible: true });
+    testHelpers.inputStringTest({ context, path: '?.overnightCount', value: '?' });
+
+    // Test nextbutton widget ButtonCompleteJourneyStructure
     testHelpers.inputNextButtonTest({ context, text: '?', nextPageUrl: '?' });
 
-    // Verify the journeyEdit navigation is completed
-    testHelpers.verifyNavBarButtonStatus({ context, buttonText: 'journeyEdit', buttonStatus: 'completed', isDisabled: false });
+    // Verify the journeyStructure navigation is completed
+    testHelpers.verifyNavBarButtonStatus({ context, buttonText: 'journeyStructure', buttonStatus: 'completed', isDisabled: false });
+};
+
+/********** Tests Journeyplaces section **********/
+export const fillJourneyplacesSectionTests = ({ context, householdSize }: CommonTestParametersModify) => {
+    // Verify the journeyPlaces navigation is active
+    testHelpers.verifyNavBarButtonStatus({ context, buttonText: 'journeyPlaces', buttonStatus: 'active', isDisabled: false });
+
+    // Progress bar test for journeyPlaces section
+    testHelpers.sectionProgressBarTest({ context, sectionName: 'journeyPlaces', completionPercentage: 0 });
+
+    // Test custom widget singleJourneyPlacesGroup
+    // Implement custom test
+
+    // Test radio widget journeyActivity with choices longDistanceActivityCustomChoices
+    /* @link file://./../src/survey/common/choices.tsx */
+    testHelpers.inputRadioTest({ context, path: '?.activity', value: '?' });
+
+    // Test radionumber widget householdMembersInJourney with conditional hasHouseholdSize2OrMoreConditional
+    /* @link file://./../src/survey/common/conditionals.tsx */
+    testHelpers.inputVisibleTest({ context, path: '?.householdMembersInJourney', isVisible: true });
+
+    // Test infotext widget visitedPlaceIntroText with conditional journeyActivityIsSet
+    /* @link file://./../src/survey/common/conditionals.tsx */
+    testHelpers.waitTextVisible({ context, text: '?' });
+
+    // Test custom widget visitedPlacesGroup with conditional journeyActivityIsSet
+    /* @link file://./../src/survey/common/conditionals.tsx */
+    testHelpers.inputVisibleTest({ context, path: '?.visitedPlaces', isVisible: true });
+    // Implement custom test
+
+    // Test custom widget visitedPlaceName
+    // Implement custom test
+
+    // Test custom widget visitedPlaceGeography
+    // Implement custom test
+
+    // Test nextbutton widget ButtonCompleteJourneyPlaces
+    testHelpers.inputNextButtonTest({ context, text: '?', nextPageUrl: '?' });
+
+    // Verify the journeyPlaces navigation is completed
+    testHelpers.verifyNavBarButtonStatus({ context, buttonText: 'journeyPlaces', buttonStatus: 'completed', isDisabled: false });
+};
+
+/********** Tests Journeymodes section **********/
+export const fillJourneymodesSectionTests = ({ context, householdSize }: CommonTestParametersModify) => {
+    // Verify the journeyModes navigation is active
+    testHelpers.verifyNavBarButtonStatus({ context, buttonText: 'journeyModes', buttonStatus: 'active', isDisabled: false });
+
+    // Progress bar test for journeyModes section
+    testHelpers.sectionProgressBarTest({ context, sectionName: 'journeyModes', completionPercentage: 0 });
+
+    // Test custom widget singleJourneyModesGroup
+    // Implement custom test
+
+    // Test custom widget journeyModes
+    // Implement custom test
+
+    // Test radio widget journeyMode with choices longDistanceModeOfTransportCustomChoices
+    /* @link file://./../src/survey/common/choices.tsx */
+    testHelpers.inputRadioTest({ context, path: '?.mode', value: '?' });
+
+    // Test radio widget journeyOtherModesUsed with choices yesNo
+    /* @link file://./../src/survey/common/choices.tsx */
+    testHelpers.inputRadioTest({ context, path: '?.otherModeUsed', value: '?' });
+
+    // Test radio widget journeyIsRepeated with choices yesNoRepetition
+    /* @link file://./../src/survey/common/choices.tsx */
+    testHelpers.inputRadioTest({ context, path: '?.isRepeated', value: '?' });
+
+    // Test number widget journeyRepeatedCount with conditional wasJourneyRepeated
+    /* @link file://./../src/survey/common/conditionals.tsx */
+    testHelpers.inputVisibleTest({ context, path: '?.repeatedCount', isVisible: true });
+    testHelpers.inputStringTest({ context, path: '?.repeatedCount', value: '?' });
+
+    // Test nextbutton widget ButtonCompleteJourneyModes
+    testHelpers.inputNextButtonTest({ context, text: '?', nextPageUrl: '?' });
+
+    // Verify the journeyModes navigation is completed
+    testHelpers.verifyNavBarButtonStatus({ context, buttonText: 'journeyModes', buttonStatus: 'completed', isDisabled: false });
 };
 
 /********** Tests End section **********/

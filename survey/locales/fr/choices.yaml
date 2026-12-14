@@ -112,3 +112,31 @@ educationalAttainment:
     shortCycleTertiaryEducation: Diplôme d'un cégep ou collège
     diplomaBelowBachelor: Certificat ou diplôme universitaire inférieur au baccalauréat
     bachelorOrHigher: Certificat ou diplôme universitaire niveau baccalauréat ou supérieur
+journeyStructureChoices:
+    singleDay: Aller-retour dans la même journée (aucune nuitée hors du domicile)
+    multiDaySamePlace: Séjour avec une ou plusieurs nuitée(s) au même endroit
+    multiDaySplit: Séjour itinérant / découpé (nuitées passées à différents endroits)
+departurePeriodsChoices:
+    night: Nuit
+    morning: Matin
+    noon: Midi
+    afternoon: Après-midi
+    evening: Soirée
+yesNoRepetition:
+    no: Non, c’était un déplacement unique
+    yes: Oui
+longDistanceModeOfTransport:
+    carDriver: Auto (conducteur)
+    carPassenger: Auto (passager)
+    rideSharing: Covoiturage (ex. Amigo Express)
+    intercityBus: Autocar
+    intercityTrain: Train
+    plane: Avion
+    ferry: Traversier
+    bicycle: Vélo
+longDistanceActivity:
+    workNotUsual: Travail
+    schoolNotUsual: Études
+    visiting: Visite famille / amis
+    leisureTourism: Loisirs / vacances
+    medical: Santé

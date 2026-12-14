@@ -3,6 +3,7 @@ import {
     InterviewAttributes,
     Journey,
     Person,
+    QuestionnaireObjectWithUuidAndSequence,
     UserInterviewAttributes
 } from 'evolution-common/lib/services/questionnaire/types';
 import { getResponse } from 'evolution-common/lib/utils/helpers';
@@ -10,6 +11,19 @@ import * as odSurveyHelper from 'evolution-common/lib/services/odSurvey/helpers'
 
 // This file contains functions that can be used by frontend or backend, so it
 // should not depend on anything other than common functions.
+
+export type LongDistanceJourney = Journey & {
+    modes: {
+        [modeUuid: string]: QuestionnaireObjectWithUuidAndSequence & {
+            mode: string;
+            otherModeUsed: 'yes' | 'no';
+        };
+    };
+    departureDate?: string;
+    departurePeriod?: string;
+    structure?: 'singleDay' | 'multiDaySamePlace' | 'multiDaySplit';
+    overnightCount?: number;
+};
 
 export const getInterviewableLongDistancePersons = (interview: UserInterviewAttributes) =>
     odSurveyHelper.getPersonsArray({ interview }).filter((person) => person.age >= config.ages.householdMinimumAge);
@@ -68,4 +82,23 @@ export const hasAllValidJourneys = (interview: InterviewAttributes) => {
     const activePerson = odSurveyHelper.getActivePerson({ interview });
     const journeys = odSurveyHelper.getJourneysArray({ person: activePerson });
     return journeys.length > 0 && journeys.every(isJourneyValid);
+};
+
+/**
+ * Get the interview date range this interview is for
+ *
+ * @param interview The interview
+ * @return a 2 elements array of formatted date string
+ */
+export const getInterviewDateRange = (interview: InterviewAttributes): [string, string] => {
+    const dateRange = getResponse(interview, '_longDistanceTripsDateRange');
+    if (
+        !Array.isArray(dateRange) ||
+        dateRange.length !== 2 ||
+        typeof dateRange[0] !== 'string' ||
+        typeof dateRange[1] !== 'string'
+    ) {
+        throw new Error(`Invalid date range for interview: ${JSON.stringify(dateRange)}`);
+    }
+    return dateRange as [string, string];
 };

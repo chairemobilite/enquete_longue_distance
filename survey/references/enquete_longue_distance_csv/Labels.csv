@@ -17,3 +17,12 @@ travelerIdentification,hhMembers16Plus.none,Aucune personne,None,,
 travelerIdentification,errors.NoneSelectedWithMembers,"Sélectionnez ""Aucune personne"" seulement si aucun membre de votre ménage n'a effectué de déplacement longue distance.","Select ""None"" only if no member of your household has made a long distance trip.",,
 journeys,journeyGroupTitle,Séjours longue distance,Long distance journeys,,
 journeys,journeyDeleteConfirm,Voulez-vous supprimer ce séjour à {{mainPlaceName}} du {{journeyStartDate}} au {{journeyEndDate}},Do you want to delete this journey to  {{mainPlaceName}} from {{journeyStartDate}} to {{journeyEndDate}},,
+journeyStructure,journeyDepartureDateFromHome,Date de départ du domicile,Home departure date,,
+journeys,refreshGeocodingLabel,Chercher le lieu,Search location,,
+journeyModes,AddComplementaryMode,Ajouter un autre mode de transport,Add an additional mode of transport,,
+journeyModes,deleteThisGroupedObject,Supprimer ce mode de transport,Delete this mode of transport,,
+journeyPlaces,addGroupedObject,Ajouter un lieu de nuitée,Add a nights location,,
+journeyPlaces,deleteThisGroupedObject,Supprimer ce lieu de nuitée,Delete this nights location,,
+journeyPlaces,visitedPlaceIntroText_singleDay,Veuillez entrer la destination la plus éloignée atteinte lors de ce déplacement,Please enter the furthest destination reached during this trip,,
+journeyPlaces,visitedPlaceIntroText_multiDaySamePlace,Veuillez entrer le lieu ou municipalité où {{nickname}} a dormi durant ce séjour,Please enter the place or municipality where {{nickname}} stayed during this trip.,Veuillez entrer le lieu ou municipalité où vous avez dormi durant ce séjour,Please enter the place or municipality where you stayed during this trip.
+journeyPlaces,visitedPlaceIntroText_multiDaySplit,Veuillez entrer en ordre chronologique les lieux ou municipalités où {{nickname}} a dormi durant le séjour,Please enter the places or municipalities where {{nickname}} stayed during this trip.,Veuillez entrer en ordre chronologique les lieux ou municipalités où vous avez dormi durant le séjour,Please enter the places or municipalities where you stayed during this trip.
