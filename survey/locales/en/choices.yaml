@@ -110,3 +110,31 @@ educationalAttainment:
         or diploma
     diplomaBelowBachelor: University certificate or diploma below bachelor level
     bachelorOrHigher: Bachelor's degree or higher
+journeyStructureChoices:
+    singleDay: Same-day round trip (no overnight stay away from home)
+    multiDaySamePlace: Stay with one or more overnight stays in the same place
+    multiDaySplit: Touring / multi-stop stay (overnight stays in different places)
+departurePeriodsChoices:
+    night: Night
+    morning: Morning
+    noon: Noon
+    afternoon: Afternoon
+    evening: Evening
+yesNoRepetition:
+    no: No, it was a single journey
+    yes: Yes
+longDistanceModeOfTransport:
+    carDriver: Car driving
+    carPassenger: Car passenger
+    rideSharing: Ride sharing (ex. Amigo Express)
+    intercityBus: Intercity bus
+    intercityTrain: Train
+    plane: Plane
+    ferry: Ferry
+    bicycle: Bike
+longDistanceActivity:
+    workNotUsual: Work
+    schoolNotUsual: Studies
+    visiting: Visiting friends / family
+    leisureTourism: Leisure / tourism
+    medical: Healthcare

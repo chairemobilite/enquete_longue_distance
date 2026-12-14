@@ -3,6 +3,7 @@ import { isSectionCompleted } from 'evolution-common/lib/services/questionnaire/
 import { SectionConfig } from 'evolution-common/lib/services/questionnaire/types';
 import { widgetsNames } from './widgetsNames';
 import { updateHouseholdSizeFromPersonCount } from '../../common/customHelpers';
+import { getPersonsWithLongDistanceTrips, hasAllValidJourneys } from '../../common/commonHelpers';
 
 export const currentSectionName: string = 'end';
 const previousSectionName: SectionConfig['previousSection'] = 'journeys';
@@ -20,7 +21,15 @@ export const sectionConfig: SectionConfig = {
     widgets: widgetsNames,
     // Allow to click on the section menu
     enableConditional: function (interview) {
-        return isSectionCompleted({ interview, sectionName: previousSectionName });
+        // Enabled if there are no hh members with long distance trips, or if all journeys are valid
+        const hhMembersWithLdTrips = getPersonsWithLongDistanceTrips(interview);
+        if (hhMembersWithLdTrips === undefined) {
+            return false;
+        }
+        if (hhMembersWithLdTrips.length === 0) {
+            return true;
+        }
+        return hasAllValidJourneys(interview);
     },
     // Determine if the current section is completed
     completionConditional: function (interview) {

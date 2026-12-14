@@ -246,9 +246,64 @@ Tous les séjours à plus de 40 km du domicile ont été ajoutés
 
 
 
-Section: Édition de séjour
+Section: Structure du séjour
 
-Séjour longue distance #{{sequence}} • {{mainPlaceName}} • {{journeyStartDate}} - {{journeyEndDate}}
+Séjour longue distance #{{sequence}}
+
+Date de départ du domicile
+
+Moment du départ du domicile
+- Nuit
+- Matin
+- Midi
+- Après-midi
+- Soirée
+
+Type de séjour
+- Aller-retour dans la même journée (aucune nuitée hors du domicile)
+- Séjour avec une ou plusieurs nuitée(s) au même endroit
+- Séjour itinérant / découpé (nuitées passées à différents endroits)
+
+Nombre total de nuitées passées hors du domicile
+
+Continuer
+
+
+
+Section: Lieux du séjour
+
+Quel était le motif principal de ce déplacement?
+
+
+Nombre de personnes du ménage effectuant le séjour (incluant vous-mêmes)
+
+Description de la municipalité
+
+Municipalité des nuitées
+
+Description du lieu
+
+Veuillez positionner le lieu sur la carte
+Naviguez, zoomez, et cliquez sur la carte pour localiser le lieu. Une fois localisé, vous pourrez déplacer le point pour davantage de précision. Vous pouvez également chercher le lieu en utilisant le nom ou l'adresse avec le bouton ci-dessous.
+
+Continuer
+
+
+
+Section: Modes du séjour
+
+Mode de transport complémentaire
+
+
+D’autres modes de transport ont-ils été utilisés durant le séjour?
+- Oui
+- Non
+
+Ce séjour s’est-il répété à l’identique (mêmes destination, activité et accompagnement) au moins une autre fois au cours de la période de {{startDate}} à {{endDate}}?
+- Non, c’était un déplacement unique
+- Oui
+
+Indiquer le nombre total de fois où ce même trajet a été fait:
 
 Compléter le déplacement
 

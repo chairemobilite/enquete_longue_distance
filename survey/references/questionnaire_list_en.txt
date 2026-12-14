@@ -246,9 +246,64 @@ All journeys more than 40km from home have been added
 
 
 
-Section: Journey edit
+Section: Journey structure
 
-Long distance journey #{{sequence}} • {{mainPlaceName}} • {{journeyStartDate}} - {{journeyEndDate}}
+Long distance journey #{{sequence}}
+
+Home departure date
+
+Home departure period
+- Night
+- Morning
+- Noon
+- Afternoon
+- Evening
+
+Journey type
+- Same-day round trip (no overnight stay away from home)
+- Stay with one or more overnight stays in the same place
+- Touring / multi-stop stay (overnight stays in different places)
+
+Total number of nights spent away from home
+
+Continue
+
+
+
+Section: Journey places
+
+What was the main motive of this journey?
+
+
+Number of household members on this journey (including yourself)
+
+Municipality description
+
+Nights away municipalities
+
+Location description
+
+Please locate this place on the map
+Pan, zoom and click on map. Once a pin icon has been dropped, you will be able to drag the icon to specify a more precise location. You can also search for a place using its name or address with the button below.
+
+Continue
+
+
+
+Section: Journey modes
+
+Additional mode of transport
+
+
+Were other modes of transport used during this journey?
+- Yes
+- No
+
+Was this journey repeated identically (same destination, activity, companions) at least one more time between {{startDate}} and {{endDate}}?
+- No, it was a single journey
+- Yes
+
+Indicate how many times this journey was made:
 
 Complete this trip
 

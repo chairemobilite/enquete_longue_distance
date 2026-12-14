@@ -430,3 +430,112 @@ export const educationalAttainment: ChoiceType[] = [
     },
     ...preferNotToAnswer
 ];
+
+export const journeyStructureChoices: ChoiceType[] = [
+    {
+        value: 'singleDay',
+        label: (t: TFunction) => t('choices:journeyStructureChoices.singleDay')
+    },
+    {
+        value: 'multiDaySamePlace',
+        label: (t: TFunction) => t('choices:journeyStructureChoices.multiDaySamePlace')
+    },
+    {
+        value: 'multiDaySplit',
+        label: (t: TFunction) => t('choices:journeyStructureChoices.multiDaySplit')
+    }
+];
+
+export const departurePeriodsChoices: ChoiceType[] = [
+    {
+        value: 'night',
+        label: (t: TFunction) => t('choices:departurePeriodsChoices.night')
+    },
+    {
+        value: 'morning',
+        label: (t: TFunction) => t('choices:departurePeriodsChoices.morning')
+    },
+    {
+        value: 'noon',
+        label: (t: TFunction) => t('choices:departurePeriodsChoices.noon')
+    },
+    {
+        value: 'afternoon',
+        label: (t: TFunction) => t('choices:departurePeriodsChoices.afternoon')
+    },
+    {
+        value: 'evening',
+        label: (t: TFunction) => t('choices:departurePeriodsChoices.evening')
+    }
+];
+
+export const yesNoRepetition: ChoiceType[] = [
+    {
+        value: 'no',
+        label: (t: TFunction) => t('choices:yesNoRepetition.no')
+    },
+    {
+        value: 'yes',
+        label: (t: TFunction) => t('choices:yesNoRepetition.yes')
+    }
+];
+
+export const longDistanceModeOfTransport: ChoiceType[] = [
+    {
+        value: 'carDriver',
+        label: (t: TFunction) => t('choices:longDistanceModeOfTransport.carDriver')
+    },
+    {
+        value: 'carPassenger',
+        label: (t: TFunction) => t('choices:longDistanceModeOfTransport.carPassenger')
+    },
+    {
+        value: 'rideSharing',
+        label: (t: TFunction) => t('choices:longDistanceModeOfTransport.rideSharing')
+    },
+    {
+        value: 'intercityBus',
+        label: (t: TFunction) => t('choices:longDistanceModeOfTransport.intercityBus')
+    },
+    {
+        value: 'intercityTrain',
+        label: (t: TFunction) => t('choices:longDistanceModeOfTransport.intercityTrain')
+    },
+    {
+        value: 'plane',
+        label: (t: TFunction) => t('choices:longDistanceModeOfTransport.plane')
+    },
+    {
+        value: 'ferry',
+        label: (t: TFunction) => t('choices:longDistanceModeOfTransport.ferry')
+    },
+    {
+        value: 'bicycle',
+        label: (t: TFunction) => t('choices:longDistanceModeOfTransport.bicycle')
+    },
+    ...other
+];
+
+export const longDistanceActivity: ChoiceType[] = [
+    {
+        value: 'workNotUsual',
+        label: (t: TFunction) => t('choices:longDistanceActivity.workNotUsual')
+    },
+    {
+        value: 'schoolNotUsual',
+        label: (t: TFunction) => t('choices:longDistanceActivity.schoolNotUsual')
+    },
+    {
+        value: 'visiting',
+        label: (t: TFunction) => t('choices:longDistanceActivity.visiting')
+    },
+    {
+        value: 'leisureTourism',
+        label: (t: TFunction) => t('choices:longDistanceActivity.leisureTourism')
+    },
+    {
+        value: 'medical',
+        label: (t: TFunction) => t('choices:longDistanceActivity.medical')
+    },
+    ...other
+];

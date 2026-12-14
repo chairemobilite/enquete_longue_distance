@@ -3,8 +3,9 @@ import { Person, WidgetConditional } from 'evolution-common/lib/services/questio
 import * as surveyHelper from 'evolution-common/lib/utils/helpers';
 import * as odSurveyHelper from 'evolution-common/lib/services/odSurvey/helpers';
 import { checkConditionals } from 'evolution-common/lib/services/widgets/conditionals/checkConditionals';
-import { getInterviewableLongDistancePersons } from './commonHelpers';
+import { getInterviewableLongDistancePersons, LongDistanceJourney } from './commonHelpers';
 import { isStudentFromEnrolled } from './customHelpers';
+import { journeyHasNightsAwayFromHome } from './conditionals';
 
 const isSchoolEnrolledTrueValues = [
     'kindergarten',
@@ -115,4 +116,18 @@ export const hasAtLeastOneJourneyCustomConditional: WidgetConditional = (intervi
     const activePerson = odSurveyHelper.getActivePerson({ interview });
     const journeys = odSurveyHelper.getJourneysArray({ person: activePerson });
     return journeys.length > 0;
+};
+
+export const journeyHasNightsAwayFromHomeWithDefaultValueCustomConditional: WidgetConditional = (interview, path) => {
+    // [boolean] is the type returned by the generated conditionals
+    const [shouldDisplayWidget] = journeyHasNightsAwayFromHome(interview, path) as [boolean];
+    if (shouldDisplayWidget) {
+        return [shouldDisplayWidget];
+    }
+    // Set the value to 0 if the current journey structure is single day
+    const journeyContext = odSurveyHelper.getJourneyContextFromPath({ interview, path });
+    if (journeyContext === null) {
+        throw new Error('journeyHasNightsAwayFromHomeWithDefaultValueCustomConditional: journey context not found');
+    }
+    return [shouldDisplayWidget, (journeyContext.journey as LongDistanceJourney).structure === 'singleDay' ? 0 : null];
 };

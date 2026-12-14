@@ -1,10 +1,8 @@
 import { TFunction } from 'i18next';
-import _escape from 'lodash/escape';
 import { faPlusCircle, faDeleteLeft, faEdit } from '@fortawesome/free-solid-svg-icons';
 import * as defaultInputBase from 'evolution-frontend/lib/components/inputs/defaultInputBase';
 import { defaultConditional } from 'evolution-common/lib/services/widgets/conditionals/defaultConditional';
 import * as WidgetConfig from 'evolution-common/lib/services/questionnaire/types';
-import * as validations from 'evolution-common/lib/services/widgets/validations/validations';
 import * as odSurveyHelpers from 'evolution-common/lib/services/odSurvey/helpers';
 import * as customLabels from '../../common/customLabels';
 import { addGroupedObjects } from 'evolution-common/lib/utils/helpers';
@@ -78,7 +76,7 @@ export const journeyAdd: WidgetConfig.ButtonWidgetConfig = {
             throw new Error('Adding long distance journey: no active person set');
         }
         const journeyPath = `household.persons.${activePersonId}.journeys`;
-        const newJourneyData = addGroupedObjects(interview, 1, undefined, journeyPath, []);
+        const newJourneyData = addGroupedObjects(interview, 1, undefined, journeyPath, [{ type: 'longDistanceTrip' }]);
         const newJourney = newJourneyData.newObjects[0];
         if (newJourney === undefined) {
             throw new Error('Could not create new journey');

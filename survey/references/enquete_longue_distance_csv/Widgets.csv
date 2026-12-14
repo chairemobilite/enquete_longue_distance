@@ -116,13 +116,36 @@ __Only declare trips done for reasons other than going to the main work or schoo
 __Ne considérer que les déplacements effectués pour des raisons autres que se rendre au lieu de travail ou d’études principal.__","We will ask you to localize the places you went to **at more than 40km from your home** between {{startDate}} and {{endDate}}.
 __Only declare trips done for reasons other than going to the main work or school place__",customLabels={{journeysIntroLabel}},,,,,,,,TRUE,,,,,
 journeysGroup,Custom,1,journeys,,household.persons.{_activePersonId}.journeys,,,,,,,,,,,,,,,,,,Custom because it is a group config
-journeyTitle,InfoText,TRUE,journeys,journeysGroup,journeyTitle,Séjour longue distance {{sequence}} • **{{mainPlaceName}}** • {{journeyStartDate}} - {{journeyEndDate}},Long distance trip {{sequence}} • **{{mainPlaceName}}** • {{journeyStartDate}} - {{journeyEndDate}},,,customLabels={{journeyTitleLabel}},,,,,,,,TRUE,,,,,
+journeyTitle,InfoText,1,journeys,journeysGroup,journeyTitle,Séjour longue distance {{sequence}} • **{{mainPlaceName}}** • {{journeyStartDate}} - {{journeyEndDate}},Long distance trip {{sequence}} • **{{mainPlaceName}}** • {{journeyStartDate}} - {{journeyEndDate}},,,customLabels={{journeyTitleLabel}},,,,,,,,TRUE,,,,,
 journeyEdit,Custom,1,journeys,journeysGroup,journeyEdit,Modifier ce déplacement longue distance,Edit this long distance trip,,,,,,,,,,,,,,,,Custom because it is a button with specific action
 journeyDelete,Custom,1,journeys,journeysGroup,journeyDelete,Supprimer ce déplacement longue distance,Delete this long distance trip,,,,,,,,,,,,,,,,Custom because it is a button with specific action
 journeyAdd,Custom,1,journeys,,journeyAdd,Ajouter le prochain déplacement à plus de 40 km du domicile,Add the next trip more than 40km from home,,,,,,,,,,,,,,,,Custom because it is a button with specific action
 buttonCompleteJourneys,NextButton,1,journeys,,buttonCompleteJourneys,Tous les séjours à plus de 40 km du domicile ont été ajoutés,All journeys more than 40km from home have been added,,,,,hasAtLeastOneJourneyCustomConditional,,,,,,,,,,,
-journeyTitleTmp,InfoText,TRUE,journeyEdit,,household.persons.{_activePersonId}.journeys.{_activeJourneyId}.title,Séjour longue distance #{{sequence}} • **{{mainPlaceName}}** • {{journeyStartDate}} - {{journeyEndDate}},Long distance journey #{{sequence}} • **{{mainPlaceName}}** • {{journeyStartDate}} - {{journeyEndDate}},,,customLabels={{journeyTitleLabel}},,,,,,,,TRUE,,,,,"Temporary widget until we actually implement the journey edit, just to have the title"
-ButtonCompleteCurrentJourney,NextButton,1,journeyEdit,,buttonCompleteCurrentJourney,Compléter le déplacement,Complete this trip,,,,,,,,,,,,,,,,
+singleJourneyGroup,Custom,1,journeyStructure,,household.persons.{_activePersonId}.journeys,,,,,,,,,,,,,,,,,,Custom because it is a group config
+journeyEditTitle,InfoText,1,journeyStructure,singleJourneyGroup,title,Séjour longue distance #{{sequence}},Long distance journey #{{sequence}},,,customLabels={{journeyTitleLabel}},,,,,,,,TRUE,,,,,"Temporary widget until we actually implement the journey edit, just to have the title"
+journeyDepartureDate,Custom,1,journeyStructure,singleJourneyGroup,departureDate,Date de départ du domicile,Home departure date,,,,,,,,,,,TRUE,,,,,Custom because it is a datepicker
+journeyDeparturePeriod,Radio,1,journeyStructure,singleJourneyGroup,departurePeriod,Moment du départ du domicile,Home departure period,,,,,,,departurePeriodsChoices,,,,TRUE,,,,,
+journeyStructure,Radio,1,journeyStructure,singleJourneyGroup,structure,Type de séjour,Journey type,,,,,,,journeyStructureChoices,,,,TRUE,,,,,
+journeyNightsAway,Number,1,journeyStructure,singleJourneyGroup,overnightCount,Nombre total de nuitées passées hors du domicile,Total number of nights spent away from home,,,,,journeyHasNightsAwayFromHomeWithDefaultValueCustomConditional,,,,,,,,,,,
+ButtonCompleteJourneyStructure,NextButton,1,journeyStructure,,buttonCompleteCurrentJourney,Continuer,Continue,,,,,,,,,,,,,,,,
+singleJourneyPlacesGroup,Custom,1,journeyPlaces,,household.persons.{_activePersonId}.journeys,,,,,,,,,,,,,,,,,,Custom because it is a group config
+journeyActivity,Radio,1,journeyPlaces,singleJourneyPlacesGroup,activity,Quel était le motif principal de ce déplacement?,What was the main motive of this journey?,,,,,,,longDistanceActivityCustomChoices,,,,,activitySpecify,other,,,Custom choices to add icons to the choices
+householdMembersInJourney,RadioNumber,1,journeyPlaces,singleJourneyPlacesGroup,householdMembersInJourney,Nombre de personnes du ménage effectuant le séjour (incluant vous-mêmes),Number of household members on this journey (including yourself),,,"min=1
+max=household.size",,hasHouseholdSize2OrMoreConditional,,,,,,,,,,,
+visitedPlaceIntroText,InfoText,1,journeyPlaces,singleJourneyPlacesGroup,introText,Description de la municipalité,Municipality description,,,customLabels={{visitedPlaceIntroLabel}},,journeyActivityIsSet,,,,,,1,,,,,
+visitedPlacesGroup,Custom,1,journeyPlaces,singleJourneyPlacesGroup,visitedPlaces,Municipalité des nuitées,Nights away municipalities,,,,,journeyActivityIsSet,,,,,,,,,,,
+visitedPlaceName,Custom,1,journeyPlaces,visitedPlacesGroup,name,Description du lieu,Location description,,,,,,,,,,,TRUE,,,,,
+visitedPlaceGeography,Custom,1,journeyPlaces,visitedPlacesGroup,geography,"Veuillez positionner le lieu sur la carte
+__Naviguez, zoomez, et cliquez sur la carte pour localiser le lieu. Une fois localisé, vous pourrez déplacer le point pour davantage de précision. Vous pouvez également chercher le lieu en utilisant le nom ou l'adresse avec le bouton ci-dessous.__","Please locate this place on the map
+__Pan, zoom and click on map. Once a pin icon has been dropped, you will be able to drag the icon to specify a more precise location. You can also search for a place using its name or address with the button below.__",,,,,,,,,,,TRUE,,,,,
+ButtonCompleteJourneyPlaces,NextButton,1,journeyPlaces,,buttonCompleteJourneyPlaces,Continuer,Continue,,,,,,,,,,,,,,,,
+singleJourneyModesGroup,Custom,1,journeyModes,,household.persons.{_activePersonId}.journeys,,,,,,,,,,,,,,,,,,Custom because it is a group config
+journeyModes,Custom,1,journeyModes,singleJourneyModesGroup,modes,,,,,,,,,,,,,,,,,,
+journeyMode,Radio,1,journeyModes,journeyModes,mode,Mode de transport complémentaire,Additional mode of transport,Mode de transport principal,Main mode of transport,customLabels={{journeyModeWithSequenceLabel}},,,,longDistanceModeOfTransportCustomChoices,,,,,modeSpecify,other,,,Custom choices to add icons to the choices
+journeyOtherModesUsed,Radio,1,journeyModes,journeyModes,otherModeUsed,D’autres modes de transport ont-ils été utilisés durant le séjour?,Were other modes of transport used during this journey?,,,,,,,yesNo,,,,,,,,,
+journeyIsRepeated,Radio,1,journeyModes,singleJourneyModesGroup,isRepeated,"Ce séjour s’est-il répété à l’identique (mêmes destination, activité et accompagnement) au moins une autre fois au cours de la période de {{startDate}} à {{endDate}}?","Was this journey repeated identically (same destination, activity, companions) at least one more time between {{startDate}} and {{endDate}}?",,,customLabels={{journeyRepetitionLabel}},,,,yesNoRepetition,,,,,,,,,
+journeyRepeatedCount,Number,1,journeyModes,singleJourneyModesGroup,repeatedCount,Indiquer le nombre total de fois où ce même trajet a été fait:,Indicate how many times this journey was made:,,,,,wasJourneyRepeated,,,,,,,,,,,
+ButtonCompleteJourneyModes,NextButton,1,journeyModes,,buttonCompleteJourneyModes,Compléter le déplacement,Complete this trip,,,,,,,,,,,,,,,,
 householdOwnership,Radio,1,end,,household.ownership,Est-ce que votre ménage est locataire ou propriétaire de votre logement?,Does your household rent or own your home?,,,,,,,householdOwnershipChoices,,,,,,,,,
 householdIncome,Select,1,end,,household.income,"Tranche de revenu avant impôts (brut) du ménage, en 2025?
 __Facultatif__","What was your household's income range before taxes (gross income), in 2025?
@@ -140,16 +163,16 @@ max=household.carNumber",,householdHasCars,householdHybridCarCountCustomValidati
 householdElectricCarNumber,RadioNumber,1,end,,household.electricCarNumber,"Parmi les véhicules possédés par votre ménage, combien sont des **véhicules électriques**?
 __Facultatif__","Among the vehicles owned by your household, how many are **electric vehicles**?
 __Optional__",,,"min=0
-max=household.carNumber",,householdHasCars,householdElectricCarCountCustomValidation,,,,,TRUE,,,,,
+max=household.carNumber",,householdHasCars,householdElectricCarCountCustomValidation,,,,,1,,,,,
 endInterestOfTheSurvey,Range,1,end,,end.interestOfTheSurvey,"Dans quelle mesure cette enquête a-t-elle été **intéressante** pour vous?
 __Facultatif__","How **interesting** was this survey to you?
-__Optional__",,,,,,rangeOptionalOrValidCustomValidation,,,sliderNotAtAllToVeryInteresting,,TRUE,,,,,
+__Optional__",,,,,,rangeOptionalOrValidCustomValidation,,,sliderNotAtAllToVeryInteresting,,1,,,,,
 endTimeSpentAnswering,Number,1,end,,end.timeSpentAnswering,"Combien de **temps** pensez-vous avoir passé **à répondre** à cette enquête (**en minutes**)?
 __Facultatif__","How much **time** do you think you **spent answering** this survey (**in minutes**)?
-__Optional__",,,,,,optionalValidation,,,,,TRUE,,,,,
+__Optional__",,,,,,optionalValidation,,,,,1,,,,,
 endDurationOfTheSurvey,Range,1,end,,end.durationOfTheSurvey,"Pensez-vous que la **durée de l'enquête était trop courte, correcte ou trop longue**?
 __Facultatif__","Do you feel that the **length of the survey was too short, about right, or too long**?
-__Optional__",,,,,,rangeOptionalOrValidCustomValidation,,,sliderTooShortToTooLong,,TRUE,,,,,
+__Optional__",,,,,,rangeOptionalOrValidCustomValidation,,,sliderTooShortToTooLong,,1,,,,,
 endDifficultyOfTheSurvey,Range,1,end,,end.difficultyOfTheSurvey,"Dans quelle mesure vous a-t-il été **facile** ou **difficile** de répondre aux questions de cette enquête?
 __Facultatif__","How **easy** or **difficult** was it for you to answer the questions in this survey?
 __Optional__",,,,,,rangeOptionalOrValidCustomValidation,,,sliderVeryEasyToVeryDifficult,,1,,,,,
@@ -158,7 +181,7 @@ __Facultatif__","How **burdensome (demanding)** did you find this survey to be?
 __Optional__",,,,,,rangeOptionalOrValidCustomValidation,,,sliderNotAtAllToVeryBurdensome,,1,,,,,
 endConsideredAbandoningSurvey,Radio,1,end,,end.consideredAbandoningSurvey,"Avez-vous pensé, à un moment ou un autre, **abandonner l'enquête**?
 __Facultatif__","Have you considered, at any point, **abandoning the survey**?
-__Optional__",,,,,,optionalValidation,yesNoDontKnow,,,,TRUE,,,,,
+__Optional__",,,,,,optionalValidation,yesNoDontKnow,,,,1,,,,,
 buttonCompleteInterviewWithCompleteSection,NextButton,1,end,,buttonCompleteInterviewWithCompleteSection,Terminer l’entrevue,Complete the interview,,,,,,,,,,,,,,,,
 completedText,InfoText,1,completed,,completedText,"**Merci pour votre participation!**
 

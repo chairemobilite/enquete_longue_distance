@@ -49,3 +49,4 @@ journeyGroupTitle: Séjours longue distance
 journeyDeleteConfirm: >-
     Voulez-vous supprimer ce séjour à {{mainPlaceName}} du {{journeyStartDate}} au
     {{journeyEndDate}}
+refreshGeocodingLabel: Chercher le lieu
