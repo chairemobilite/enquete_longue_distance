@@ -134,6 +134,7 @@ householdMembersInJourney,RadioNumber,1,journeyPlaces,singleJourneyPlacesGroup,h
 max=household.size",,hasHouseholdSize2OrMoreConditional,,,,,,,,,,,
 visitedPlaceIntroText,InfoText,1,journeyPlaces,singleJourneyPlacesGroup,introText,Description de la municipalité,Municipality description,,,customLabels={{visitedPlaceIntroLabel}},,journeyActivityIsSet,,,,,,1,,,,,
 visitedPlacesGroup,Custom,1,journeyPlaces,singleJourneyPlacesGroup,visitedPlaces,Municipalité des nuitées,Nights away municipalities,,,,,journeyActivityIsSet,,,,,,,,,,,
+visitedPlaceActivity,Radio,TRUE,journeyPlaces,visitedPlacesGroup,activity,Quel était le motif principal de ce déplacement?,What was the main motive of this journey?,,,,,activityFromJourneyCustomConditional,,longDistanceActivityCustomChoices,,,,,,,,,
 visitedPlaceName,Custom,1,journeyPlaces,visitedPlacesGroup,name,Description du lieu,Location description,,,,,,,,,,,TRUE,,,,,
 visitedPlaceGeography,Custom,1,journeyPlaces,visitedPlacesGroup,geography,"Veuillez positionner le lieu sur la carte
 __Naviguez, zoomez, et cliquez sur la carte pour localiser le lieu. Une fois localisé, vous pourrez déplacer le point pour davantage de précision. Vous pouvez également chercher le lieu en utilisant le nom ou l'adresse avec le bouton ci-dessous.__","Please locate this place on the map

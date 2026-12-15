@@ -7,6 +7,7 @@ householdMembersInJourney: Number of household members on this journey (includin
     yourself)
 visitedPlaceIntroText: Municipality description
 visitedPlacesGroup: Nights away municipalities
+visitedPlaceActivity: What was the main motive of this journey?
 visitedPlaceName: Location description
 visitedPlaceGeography: >-
     Please locate this place on the map<br /><span class="_pale _oblique">Pan, zoom

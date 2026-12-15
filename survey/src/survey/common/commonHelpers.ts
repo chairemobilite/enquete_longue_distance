@@ -8,6 +8,7 @@ import {
 } from 'evolution-common/lib/services/questionnaire/types';
 import { getResponse } from 'evolution-common/lib/utils/helpers';
 import * as odSurveyHelper from 'evolution-common/lib/services/odSurvey/helpers';
+import { Activity } from 'evolution-common/lib/services/odSurvey/types';
 
 // This file contains functions that can be used by frontend or backend, so it
 // should not depend on anything other than common functions.
@@ -23,6 +24,7 @@ export type LongDistanceJourney = Journey & {
     departurePeriod?: string;
     structure?: 'singleDay' | 'multiDaySamePlace' | 'multiDaySplit';
     overnightCount?: number;
+    activity?: Activity;
 };
 
 export const getInterviewableLongDistancePersons = (interview: UserInterviewAttributes) =>

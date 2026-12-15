@@ -422,6 +422,11 @@ Question type,Custom input
 Conditional,journeyActivityIsSet : ${currentJourney}.activity !== null
 Question,Nights away municipalities
 ""
+Field,activity
+Question type,Radio input
+Conditional,activityFromJourneyCustomConditional
+Question,What was the main motive of this journey?
+""
 Field,name
 Question type,Custom input
 Question,Location description

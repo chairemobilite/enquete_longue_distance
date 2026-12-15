@@ -422,6 +422,11 @@ Type de question,Champ personnalisé
 Conditionnel,journeyActivityIsSet : ${currentJourney}.activity !== null
 Question,Municipalité des nuitées
 ""
+Champ,activity
+Type de question,Bouton radio
+Conditionnel,activityFromJourneyCustomConditional
+Question,Quel était le motif principal de ce déplacement?
+""
 Champ,name
 Type de question,Champ personnalisé
 Question,Description du lieu

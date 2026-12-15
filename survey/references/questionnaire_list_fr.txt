@@ -281,6 +281,9 @@ Description de la municipalité
 
 Municipalité des nuitées
 
+Quel était le motif principal de ce déplacement?
+
+
 Description du lieu
 
 Veuillez positionner le lieu sur la carte

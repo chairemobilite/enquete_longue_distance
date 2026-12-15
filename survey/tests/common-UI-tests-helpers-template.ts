@@ -435,6 +435,12 @@ export const fillJourneyplacesSectionTests = ({ context, householdSize }: Common
     testHelpers.inputVisibleTest({ context, path: '?.visitedPlaces', isVisible: true });
     // Implement custom test
 
+    // Test radio widget visitedPlaceActivity with conditional activityFromJourneyCustomConditional with choices longDistanceActivityCustomChoices
+    /* @link file://./../src/survey/common/conditionals.tsx */
+    /* @link file://./../src/survey/common/choices.tsx */
+    testHelpers.inputVisibleTest({ context, path: '?.activity', isVisible: true });
+    testHelpers.inputRadioTest({ context, path: '?.activity', value: '?' });
+
     // Test custom widget visitedPlaceName
     // Implement custom test
 
