@@ -28,7 +28,7 @@
     "format": "prettier --write --log-level warn \"./src/**/*.{ts,tsx}\" && eslint --fix --quiet \"./src/**/*.{ts,tsx}\"",
     "lint": "eslint .",
     "unimported": "npx unimported",
-    "test:ui": "echo 'LOCALE_DIR=$(pwd)/locales TRANSITION_DOTENV='../.env' npx playwright test'",
+    "test:ui": "LOCALE_DIR=$(pwd)/locales TRANSITION_DOTENV='../.env' npx playwright test",
     "reset:test:ui": "yarn node lib/tasks/removeUiTestParticipants.js"
   },
   "browser": {
