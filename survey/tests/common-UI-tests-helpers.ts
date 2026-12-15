@@ -101,10 +101,11 @@ export type LongDistanceSection = {
     frequencySeptemberDecember: string | null;
 };
 
-// Only supports households with exactly one member of interviewable age (16 or older)
-// FIXME Add the personsWithLongDistanceTripsInDateRange checkbox to support households with more interviewable members
 export type TravelerIdentificationSection = {
-    personDidLongDistanceTripsInDateRangeSizeOne: YesNo;
+    // Number of household members of interviewable age (16 or older): with one, the yes/no question is asked, otherwise the persons checkbox
+    interviewablePersonsCount: number;
+    // Persons who made long distance trips in the period (e.g., '${personId[0]}'), empty if nobody did
+    personsWithTrips: string[];
 };
 
 export type EndSection = {
@@ -443,24 +444,38 @@ export const fillTravelerIdentificationSectionTests = ({
     travelerIdentificationSection,
     nextPageUrl
 }: TravelerIdentificationTestParameters) => {
+    const { interviewablePersonsCount, personsWithTrips } = travelerIdentificationSection;
+
     // Test infotext widget journeyIntroText
     testHelpers.waitTextVisible({ context, text: 'The following questions relate to the' });
 
-    // Test radio widget personDidLongDistanceTripsInDateRangeSizeOne with conditional hhMembers16PlusSizeOneCustomConditional
-    /* @link file://./../src/survey/common/customConditionals.ts */
-    testHelpers.inputRadioTest({
-        context,
-        path: 'household.personDidLongDistanceTripsInDateRangeSizeOne',
-        value: travelerIdentificationSection.personDidLongDistanceTripsInDateRangeSizeOne
-    });
-
-    // Test checkbox widget personsWithLongDistanceTripsInDateRange with conditional hhMembers16PlusSizeMoreThanOneCustomConditional, hidden with one interviewable member
-    /* @link file://./../src/survey/common/customConditionals.ts */
-    testHelpers.inputVisibleTest({
-        context,
-        path: 'household.personsWithLongDistanceTripsInDateRange',
-        isVisible: false
-    });
+    if (interviewablePersonsCount === 1) {
+        // Test radio widget personDidLongDistanceTripsInDateRangeSizeOne with conditional hhMembers16PlusSizeOneCustomConditional
+        /* @link file://./../src/survey/common/customConditionals.ts */
+        testHelpers.inputRadioTest({
+            context,
+            path: 'household.personDidLongDistanceTripsInDateRangeSizeOne',
+            value: personsWithTrips.length > 0 ? 'yes' : 'no'
+        });
+        testHelpers.inputVisibleTest({
+            context,
+            path: 'household.personsWithLongDistanceTripsInDateRange',
+            isVisible: false
+        });
+    } else {
+        // Test checkbox widget personsWithLongDistanceTripsInDateRange with conditional hhMembers16PlusSizeMoreThanOneCustomConditional
+        /* @link file://./../src/survey/common/customConditionals.ts */
+        testHelpers.inputVisibleTest({
+            context,
+            path: 'household.personDidLongDistanceTripsInDateRangeSizeOne',
+            isVisible: false
+        });
+        testHelpers.inputCheckboxTest({
+            context,
+            path: 'household.personsWithLongDistanceTripsInDateRange',
+            values: personsWithTrips.length > 0 ? personsWithTrips : ['none']
+        });
+    }
 
     // Test nextbutton widget buttonCompleteTravelerIdentification
     testHelpers.inputNextButtonTest({ context, text: 'Continue', nextPageUrl });
