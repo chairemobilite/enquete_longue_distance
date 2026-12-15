@@ -89,7 +89,8 @@ const longDistanceSection: commonUITestsHelpers.LongDistanceSection = {
 
 // No long distance trip in the reference period, so the journeys section is skipped
 const travelerIdentificationSection: commonUITestsHelpers.TravelerIdentificationSection = {
-    personDidLongDistanceTripsInDateRangeSizeOne: 'no'
+    interviewablePersonsCount: 1,
+    personsWithTrips: []
 };
 
 // All optional questions are answered
