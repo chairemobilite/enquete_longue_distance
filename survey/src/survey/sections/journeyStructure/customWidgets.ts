@@ -41,6 +41,7 @@ export const journeyDepartureDate: WidgetConfig.InputDatePickerType = {
     conditional: defaultConditional,
     validations: validations.requiredValidation,
     placeholderText: (t: TFunction) => t('journeyStructure:journeyDepartureDateFromHome'),
+    locale: { fr: 'fr', en: 'en-CA' },
     minDate: function (interview) {
         // We do not bound minDate to the period range, as the trip may have started earlier, but we do bind to at most one year
         const [startDate] = getInterviewDateRange(interview);
