@@ -281,6 +281,9 @@ Municipality description
 
 Nights away municipalities
 
+What was the main motive of this journey?
+
+
 Location description
 
 Please locate this place on the map

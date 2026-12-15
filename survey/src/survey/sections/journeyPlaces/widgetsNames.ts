@@ -13,4 +13,8 @@ export const singleJourneyPlacesGroupWidgetsNames: SectionConfig['widgets'] = [
     'visitedPlacesGroup'
 ];
 
-export const visitedPlacesGroupWidgetsNames: SectionConfig['widgets'] = ['visitedPlaceName', 'visitedPlaceGeography'];
+export const visitedPlacesGroupWidgetsNames: SectionConfig['widgets'] = [
+    'visitedPlaceActivity',
+    'visitedPlaceName',
+    'visitedPlaceGeography'
+];

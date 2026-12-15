@@ -9,6 +9,7 @@ import * as WidgetConfig from 'evolution-common/lib/services/questionnaire/types
 import * as validations from 'evolution-common/lib/services/widgets/validations/validations';
 import * as surveyHelper from 'evolution-common/lib/utils/helpers';
 import * as conditionals from '../../common/conditionals';
+import * as customConditionals from '../../common/customConditionals';
 import * as customWidgets from './customWidgets';
 import * as customChoices from './customChoices';
 import * as customLabels from '../../common/customLabels';
@@ -53,6 +54,17 @@ export const visitedPlaceIntroText: WidgetConfig.TextWidgetConfig = {
 };
 
 export const visitedPlacesGroup = customWidgets.visitedPlacesGroup;
+
+export const visitedPlaceActivity: WidgetConfig.InputRadioType = {
+    ...defaultInputBase.inputRadioBase,
+    path: 'activity',
+    twoColumns: false,
+    containsHtml: false,
+    label: (t: TFunction) => t('journeyPlaces:visitedPlaceActivity'),
+    choices: customChoices.longDistanceActivityCustomChoices,
+    conditional: customConditionals.activityFromJourneyCustomConditional,
+    validations: validations.requiredValidation
+};
 
 export const visitedPlaceName = customWidgets.visitedPlaceName;
 

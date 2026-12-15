@@ -131,3 +131,18 @@ export const journeyHasNightsAwayFromHomeWithDefaultValueCustomConditional: Widg
     }
     return [shouldDisplayWidget, (journeyContext.journey as LongDistanceJourney).structure === 'singleDay' ? 0 : null];
 };
+
+/**
+ * The activity of the visited place is not shown but takes the value set for the whole journey
+ *
+ * FIXME This condition cannot be done automatically by the generator as the
+ * generator does not support relative paths to objects as `value_when_hidden`
+ */
+export const activityFromJourneyCustomConditional: WidgetConditional = (interview, path) => {
+    // Set the value to 0 if the current journey structure is single day
+    const journeyContext = odSurveyHelper.getJourneyContextFromPath({ interview, path });
+    if (journeyContext === null) {
+        throw new Error('activityFromJourneyCustomConditional: journey context not found');
+    }
+    return [false, (journeyContext.journey as LongDistanceJourney).activity];
+};
