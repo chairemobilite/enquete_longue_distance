@@ -15,8 +15,8 @@ export const sectionConfig: SectionConfig = {
     nextSection: nextSectionName,
     title: (t: TFunction) => t('sectionConfigs:longDistance.title'),
     navMenu: {
-        type: 'inNav',
-        menuName: (t: TFunction) => t('sectionConfigs:longDistance.title')
+        type: 'hidden',
+        parentSection: 'household'
     },
     widgets: widgetsNames,
     // Allow to click on the section menu
