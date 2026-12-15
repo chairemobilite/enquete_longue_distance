@@ -15,7 +15,7 @@ export const sectionConfig: SectionConfig = {
     title: (t: TFunction) => t('sectionConfigs:travelerIdentification.title'),
     navMenu: {
         type: 'hidden',
-        parentSection: 'longDistance'
+        parentSection: 'household'
     },
     widgets: widgetsNames,
     // Do some actions before the section is loaded
