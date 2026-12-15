@@ -3,6 +3,7 @@ import * as WidgetConfig from 'evolution-common/lib/services/questionnaire/types
 import * as odSurveyHelpers from 'evolution-common/lib/services/odSurvey/helpers';
 import * as conditionals from '../../common/conditionals';
 import { getResponse } from 'evolution-common/lib/utils/helpers';
+import * as validations from 'evolution-common/lib/services/widgets/validations/validations';
 import { singleJourneyPlacesGroupWidgetsNames, visitedPlacesGroupWidgetsNames } from './widgetsNames';
 import { LocationWithNameWidgetsFactory } from 'evolution-common/lib/services/questionnaire/sections/common/widgetsLocation';
 import { getActivityMarkerIcon } from 'evolution-common/lib/services/questionnaire/sections/visitedPlaces/activityIconMapping';
@@ -67,6 +68,9 @@ export const visitedPlacesGroup: WidgetConfig.GroupConfig = {
     conditional: conditionals.journeyActivityIsSet
 };
 
+// For long distance places, we do not require the same precision as for the
+// home location, so we use a lower zoom value for this case
+const minimalZoomForVisitedPlace = 13;
 const visitedPlacesWidgets = new LocationWithNameWidgetsFactory({
     widgetNamePrefix: 'visitedPlace',
     nameWidget: {
@@ -80,7 +84,8 @@ const visitedPlacesWidgets = new LocationWithNameWidgetsFactory({
                 context: (visitedPlaceContext.journey as LongDistanceJourney).structure
             });
         },
-        conditional: conditionals.journeyActivityIsSet
+        conditional: conditionals.journeyActivityIsSet,
+        validations: validations.requiredValidation
     },
     geographyWidget: {
         label: (t: TFunction) => t('journeyPlaces:visitedPlaceGeography'),
@@ -95,7 +100,26 @@ const visitedPlacesWidgets = new LocationWithNameWidgetsFactory({
         },
         showSearchPlaceButton: true,
         containsHtml: true,
-        refreshGeocodingLabel: (t: TFunction) => t('journeys:refreshGeocodingLabel')
+        refreshGeocodingLabel: (t: TFunction) => t('journeys:refreshGeocodingLabel'),
+        validations: (value, _customValue, interview, path) => {
+            // It is long distance survey, a rough location is acceptable, so we
+            // do not add the "geocoding is imprecise" validation from the OD
+            // visited places
+            const geography: any = getResponse(interview, path, null, '../geography');
+            const geographyValidations: any[] = [
+                ...validations.requiredValidation(value, _customValue, interview, path),
+                {
+                    validation:
+                        geography &&
+                        geography.properties.lastAction &&
+                        (geography.properties.lastAction === 'mapClicked' ||
+                            geography.properties.lastAction === 'markerDragged') &&
+                        geography.properties.zoom < minimalZoomForVisitedPlace,
+                    errorMessage: (t: TFunction) => t('visitedPlaces:locationIsNotPreciseError')
+                }
+            ];
+            return geographyValidations;
+        }
     }
 }).getWidgetConfigs();
 
