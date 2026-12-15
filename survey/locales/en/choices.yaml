@@ -127,7 +127,7 @@ longDistanceModeOfTransport:
     carDriver: Car driving
     carPassenger: Car passenger
     rideSharing: Ride sharing (ex. Amigo Express)
-    intercityBus: Intercity bus
+    intercityBus: Bus
     intercityTrain: Train
     plane: Plane
     ferry: Ferry
