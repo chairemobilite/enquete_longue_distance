@@ -129,7 +129,7 @@ longDistanceModeOfTransport:
     carDriver: Auto (conducteur)
     carPassenger: Auto (passager)
     rideSharing: Covoiturage (ex. Amigo Express)
-    intercityBus: Autocar
+    intercityBus: Bus
     intercityTrain: Train
     plane: Avion
     ferry: Traversier
