@@ -20,7 +20,7 @@ export const journeyEditTitle: WidgetConfig.TextWidgetConfig = {
     ...defaultInputBase.infoTextBase,
     path: 'title',
     containsHtml: true,
-    text: customLabels.journeyTitleLabel,
+    text: customLabels.singleJourneyTitleLabel,
     conditional: defaultConditional
 };
 

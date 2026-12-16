@@ -5,6 +5,7 @@ import { getFormattedDate } from 'evolution-frontend/lib/services/display/fronte
 import { getResponse } from 'evolution-common/lib/utils/helpers';
 import * as odHelpers from 'evolution-common/lib/services/odSurvey/helpers';
 import { getInterviewableLongDistancePersons, getInterviewDateRange, LongDistanceJourney } from './commonHelpers';
+import { stripHtml } from 'evolution-frontend/lib/services/display/frontendHelper';
 
 /**
  * Get a label function for a widget of a journey, with the journey date.
@@ -47,20 +48,27 @@ const labelWithJourneyInfo =
             if (journeyContext === null) {
                 throw new Error('labelWithJourneyInfo: no journey context found');
             }
+            const journey = journeyContext.journey as LongDistanceJourney;
+            const places = odHelpers.getVisitedPlacesArray({ journey });
+            const mainPlaceName = places.length > 0 ? places[0].name : undefined;
 
-            // FIXME Need to add journeyStartDate, journeyEndDate and
-            // mainPlaceName when they are available, maybe a count for single/multi-days
             return t(translationKey, {
+                context: journey.structure,
                 sequence: journeyContext.journey._sequence,
-                mainPlaceName: 'placeholder place',
-                journeyStartDate: getFormattedDate('2026-12-09', { withRelative: false, locale: i18n.language }),
-                journeyEndDate: getFormattedDate('2026-12-09', { withRelative: false, locale: i18n.language })
+                mainPlaceName: mainPlaceName !== undefined ? stripHtml(mainPlaceName) : t('journeys:unknownPlace'),
+                journeyStartDate:
+                typeof journey.departureDate !== 'string'
+                    ? t('journeys:unknownDate')
+                    : getFormattedDate(journey.departureDate, { withRelative: false, locale: i18n.language }),
+                overnightCount: journey.overnightCount ?? 0
             });
         };
 
 export const journeyTitleLabel: I18nData = labelWithJourneyInfo('journeys:journeyTitle');
 
 export const journeyDeleteConfirm: I18nData = labelWithJourneyInfo('journeys:journeyDeleteConfirm');
+
+export const singleJourneyTitleLabel: I18nData = labelWithJourneyInfo('journeyStructure:journeyEditTitle');
 
 export const journeyModeWithSequenceLabel: I18nData = (t: TFunction, interview, path) => {
     const currentMode = getResponse(interview, path, {}, '../') as Record<string, unknown>;
