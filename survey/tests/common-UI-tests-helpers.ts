@@ -398,11 +398,11 @@ export const fillHouseholdSectionTests = ({ context, householdMembers }: Househo
     // Test nextbutton widget household_save
     testHelpers.inputNextButtonTest({ context, text: 'Save and continue', nextPageUrl: '/survey/longDistance' });
 
-    // Verify the household navigation is completed
+    // Verify the household navigation is completed and still active, since longDistance is a child section of household
     testHelpers.verifyNavBarButtonStatus({
         context,
         buttonText: 'household',
-        buttonStatus: 'completed',
+        buttonStatus: 'activeAndCompleted',
         isDisabled: false
     });
 };
