@@ -16,7 +16,9 @@ household,schoolTypeLessThan4,**Type de garde**,**Childcare type**,,
 travelerIdentification,hhMembers16Plus.none,Aucune personne,None,,
 travelerIdentification,errors.NoneSelectedWithMembers,"Sélectionnez ""Aucune personne"" seulement si aucun membre de votre ménage n'a effectué de déplacement longue distance.","Select ""None"" only if no member of your household has made a long distance trip.",,
 journeys,journeyGroupTitle,Séjours longue distance,Long distance journeys,,
-journeys,journeyDeleteConfirm,Voulez-vous supprimer ce séjour à {{mainPlaceName}} du {{journeyStartDate}} au {{journeyEndDate}},Do you want to delete this journey to  {{mainPlaceName}} from {{journeyStartDate}} to {{journeyEndDate}},,
+journeys,journeyTitle_singleDay,Séjour longue distance {{sequence}} • **{{mainPlaceName}}** • {{journeyStartDate}},Long distance trip {{sequence}} • **{{mainPlaceName}}** • {{journeyStartDate}},,
+journeys,journeyDeleteConfirm_singleDay,Voulez-vous supprimer ce séjour à {{mainPlaceName}} le {{journeyStartDate}},Do you want to delete this journey to  {{mainPlaceName}} on {{journeyStartDate}},,
+journeys,journeyDeleteConfirm,Voulez-vous supprimer ce séjour à {{mainPlaceName}} le {{journeyStartDate}} ({{overnightCount}} nuitée(s)),Do you want to delete this journey to  {{mainPlaceName}} on {{journeyStartDate}}  ({{overnightCount}} night(s)),,
 journeyStructure,journeyDepartureDateFromHome,Date de départ du domicile,Home departure date,,
 journeys,refreshGeocodingLabel,Chercher le lieu,Search location,,
 journeyModes,AddComplementaryMode,Ajouter un autre mode de transport,Add an additional mode of transport,,
@@ -26,3 +28,5 @@ journeyPlaces,deleteThisGroupedObject,Supprimer ce lieu de nuitée,Delete this n
 journeyPlaces,visitedPlaceIntroText_singleDay,Veuillez entrer la destination la plus éloignée atteinte lors de ce déplacement,Please enter the furthest destination reached during this trip,,
 journeyPlaces,visitedPlaceIntroText_multiDaySamePlace,Veuillez entrer le lieu ou municipalité où {{nickname}} a dormi durant ce séjour,Please enter the place or municipality where {{nickname}} stayed during this trip.,Veuillez entrer le lieu ou municipalité où vous avez dormi durant ce séjour,Please enter the place or municipality where you stayed during this trip.
 journeyPlaces,visitedPlaceIntroText_multiDaySplit,Veuillez entrer en ordre chronologique les lieux ou municipalités où {{nickname}} a dormi durant le séjour,Please enter the places or municipalities where {{nickname}} stayed during this trip.,Veuillez entrer en ordre chronologique les lieux ou municipalités où vous avez dormi durant le séjour,Please enter the places or municipalities where you stayed during this trip.
+journeys,unknownPlace,??,??,,
+journeys,unknownDate,??,??,,
