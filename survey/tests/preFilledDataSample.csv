@@ -1,3 +1,4 @@
 AccessCode,PostalCode,Address,AptNumber,City,Province,AddrLat,AddrLon,testCase
 7357-1111,G1R 5H1,"700, boul. René-Lévesque Est",,Québec,Québec,46.8093767,-71.222507,one-person-no-long-distance-trips
 7357-2222,H3B 4W5,"1000, rue De La Gauchetière Ouest",,Montréal,Québec,45.4986,-73.5666,multiple-persons-no-long-distance-trips
+7357-3333,J1H 5C2,"191, rue du Palais",,Sherbrooke,Québec,45.4038,-71.8925,one-adult-household-with-long-distance-trips

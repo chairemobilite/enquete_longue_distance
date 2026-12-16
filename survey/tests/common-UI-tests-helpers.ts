@@ -1,3 +1,4 @@
+import { test, expect } from '@playwright/test';
 import knex from 'chaire-lib-backend/lib/config/shared/db.config';
 import * as testHelpers from 'evolution-frontend/tests/ui-testing/testHelpers';
 
@@ -108,6 +109,35 @@ export type TravelerIdentificationSection = {
     personsWithTrips: string[];
 };
 
+export type JourneyMode = {
+    mode: string;
+    // When 'yes', an additional mode is added, so it must be 'no' for the last mode
+    otherModeUsed: YesNo;
+};
+
+export type Journey = {
+    // Date in the 'YYYY-MM-DD' format, must be in the date picker range
+    departureDate: string;
+    departurePeriod: string;
+    structure: 'singleDay' | 'multiDaySamePlace' | 'multiDaySplit';
+    // Null when the journey is a single day (hidden, with a default value of 0)
+    overnightCount: number | null;
+    activity: string;
+    // Null when the household size is 1
+    householdMembersInJourney: number | null;
+    // Only one visited place is entered, additional places of multiDaySplit journeys are not supported
+    visitedPlace: { name: string };
+    modes: JourneyMode[];
+    isRepeated: YesNo;
+    // Null when the journey is not repeated
+    repeatedCount: number | null;
+};
+
+export type JourneysSection = {
+    // The journeys of the active person, in the order they are added
+    journeys: Journey[];
+};
+
 export type EndSection = {
     householdOwnership: string;
     householdIncome: string;
@@ -138,6 +168,7 @@ export type TravelerIdentificationTestParameters = testHelpers.CommonTestParamet
     // Url of the section expected after this one
     nextPageUrl: string;
 };
+export type JourneysTestParameters = testHelpers.CommonTestParameters & { journeysSection: JourneysSection };
 export type EndTestParameters = testHelpers.CommonTestParameters & { endSection: EndSection };
 
 /********** Tests home section **********/
@@ -479,6 +510,175 @@ export const fillTravelerIdentificationSectionTests = ({
 
     // Test nextbutton widget buttonCompleteTravelerIdentification
     testHelpers.inputNextButtonTest({ context, text: 'Continue', nextPageUrl });
+};
+
+/********** Tests journeys section **********/
+
+// Path of the active journey, the ids are replaced by the object detector when running the tests
+const activeJourneyPath = 'household.persons.${activePersonId}.journeys.${activeJourneyId}';
+
+const fillJourneyStructureSectionTests = ({
+    context,
+    journey,
+    journeyIndex
+}: testHelpers.CommonTestParameters & { journey: Journey; journeyIndex: number }) => {
+    // Test infotext widget journeyEditTitle
+    testHelpers.waitTextVisible({ context, text: `Long distance journey #${journeyIndex + 1}` });
+
+    // Test datepicker widget journeyDepartureDate
+    testHelpers.inputDatePickerTest({
+        context,
+        path: `${activeJourneyPath}.departureDate`,
+        value: journey.departureDate
+    });
+
+    // Test radio widget journeyDeparturePeriod with choices departurePeriodsChoices
+    testHelpers.inputRadioTest({
+        context,
+        path: `${activeJourneyPath}.departurePeriod`,
+        value: journey.departurePeriod
+    });
+
+    // Test radio widget journeyStructure with choices journeyStructureChoices
+    testHelpers.inputRadioTest({ context, path: `${activeJourneyPath}.structure`, value: journey.structure });
+
+    // Test number widget journeyNightsAway with conditional journeyHasNightsAwayFromHomeWithDefaultValueCustomConditional
+    /* @link file://./../src/survey/common/customConditionals.ts */
+    if (journey.overnightCount === null) {
+        testHelpers.inputVisibleTest({ context, path: `${activeJourneyPath}.overnightCount`, isVisible: false });
+    } else {
+        testHelpers.inputStringTest({
+            context,
+            path: `${activeJourneyPath}.overnightCount`,
+            value: journey.overnightCount.toString()
+        });
+    }
+
+    // Test nextbutton widget ButtonCompleteJourneyStructure
+    testHelpers.inputNextButtonTest({ context, text: 'Continue', nextPageUrl: '/survey/journeyPlaces' });
+};
+
+const fillJourneyPlacesSectionTests = ({
+    context,
+    journey
+}: testHelpers.CommonTestParameters & { journey: Journey }) => {
+    const visitedPlacePath = `${activeJourneyPath}.visitedPlaces.\${activeJourneyVisitedPlaceId[0]}`;
+
+    // Test radio widget journeyActivity with choices longDistanceActivityCustomChoices
+    testHelpers.inputRadioTest({ context, path: `${activeJourneyPath}.activity`, value: journey.activity });
+
+    // Test radionumber widget householdMembersInJourney with conditional hasHouseholdSize2OrMoreConditional
+    /* @link file://./../src/survey/common/conditionals.tsx */
+    radioOrHiddenTest({
+        context,
+        path: `${activeJourneyPath}.householdMembersInJourney`,
+        value: journey.householdMembersInJourney === null ? null : journey.householdMembersInJourney.toString()
+    });
+
+    // Test radio widget visitedPlaceActivity, always hidden: its conditional
+    // activityFromJourneyCustomConditional returns `[false, journey.activity]`,
+    // so the question is never shown and the visited place's activity is set
+    // to the journey's activity (answered in the journeyActivity question above)
+    /* @link file://./../src/survey/common/customConditionals.ts */
+    testHelpers.inputVisibleTest({ context, path: `${visitedPlacePath}.activity`, isVisible: false });
+
+    // Test widgets visitedPlaceName and visitedPlaceGeography with conditional journeyActivityIsSet
+    /* @link file://./../src/survey/common/conditionals.tsx */
+    usualPlaceOrHiddenTest({ context, path: visitedPlacePath, place: journey.visitedPlace });
+
+    // Test nextbutton widget ButtonCompleteJourneyPlaces
+    testHelpers.inputNextButtonTest({ context, text: 'Continue', nextPageUrl: '/survey/journeyModes' });
+};
+
+const fillJourneyModesSectionTests = ({
+    context,
+    journey,
+    journeyIndex
+}: testHelpers.CommonTestParameters & { journey: Journey; journeyIndex: number }) => {
+    journey.modes.forEach((journeyMode, modeIndex) => {
+        const modePath = `${activeJourneyPath}.modes.\${activeJourneyModeId[${modeIndex}]}`;
+
+        // Test radio widget journeyMode with choices longDistanceModeOfTransportCustomChoices
+        testHelpers.inputRadioTest({ context, path: `${modePath}.mode`, value: journeyMode.mode });
+
+        // Test radio widget journeyOtherModesUsed with choices yesNo
+        testHelpers.inputRadioTest({ context, path: `${modePath}.otherModeUsed`, value: journeyMode.otherModeUsed });
+
+        // Add the next mode with the group's add button, only shown when another mode was used
+        if (modeIndex < journey.modes.length - 1) {
+            test(`Add an additional mode of transport for journey ${journeyIndex + 1} - ${modeIndex + 1}`, async () => {
+                const addButton = context.page.getByRole('button', { name: 'Add an additional mode of transport' });
+                await addButton.scrollIntoViewIfNeeded();
+                await addButton.click();
+                // The button is hidden until the new mode's otherModeUsed question is answered
+                await expect(addButton).toBeHidden();
+            });
+        }
+    });
+
+    // Test radio widget journeyIsRepeated with choices yesNoRepetition
+    testHelpers.inputRadioTest({ context, path: `${activeJourneyPath}.isRepeated`, value: journey.isRepeated });
+
+    // Test number widget journeyRepeatedCount with conditional wasJourneyRepeated
+    /* @link file://./../src/survey/common/conditionals.tsx */
+    if (journey.repeatedCount === null) {
+        testHelpers.inputVisibleTest({ context, path: `${activeJourneyPath}.repeatedCount`, isVisible: false });
+    } else {
+        testHelpers.inputStringTest({
+            context,
+            path: `${activeJourneyPath}.repeatedCount`,
+            value: journey.repeatedCount.toString()
+        });
+    }
+
+    // Test nextbutton widget ButtonCompleteJourneyModes, which goes back to the journeys list
+    testHelpers.inputNextButtonTest({ context, text: 'Complete this trip', nextPageUrl: '/survey/journeys' });
+};
+
+export const fillJourneysSectionTests = ({ context, journeysSection }: JourneysTestParameters) => {
+    // FIXME Verify the journeys navigation is active, but not completed. It is
+    // currently shown as completed before any journey is added, because the
+    // journeys section config has no `completionConditional`, only an
+    // `isSectionCompleted`, which is not used by the navigation menu
+    /* @link file://./../src/survey/sections/journeys/sectionConfigs.ts */
+
+    // Test infotext widget journeysIntro
+    testHelpers.waitTextVisible({ context, text: 'We will ask you to localize the places' });
+
+    journeysSection.journeys.forEach((journey, journeyIndex) => {
+        // Test button widget journeyAdd, which goes to the first section of the new journey
+        testHelpers.inputNextButtonTest({
+            context,
+            text: 'Add the next trip more than 40km from home',
+            nextPageUrl: '/survey/journeyStructure'
+        });
+
+        fillJourneyStructureSectionTests({ context, journey, journeyIndex });
+        fillJourneyPlacesSectionTests({ context, journey });
+        fillJourneyModesSectionTests({ context, journey, journeyIndex });
+
+        // Test infotext widget journeyTitle, the completed journey is listed with its visited place
+        testHelpers.waitTextVisible({
+            context,
+            text: `Long distance trip ${journeyIndex + 1} • ${journey.visitedPlace.name}`
+        });
+    });
+
+    // Test nextbutton widget buttonCompleteJourneys with conditional hasAtLeastOneJourneyCustomConditional
+    /* @link file://./../src/survey/common/customConditionals.ts */
+    testHelpers.inputNextButtonTest({
+        context,
+        text: 'All journeys more than 40km from home have been added',
+        nextPageUrl: '/survey/end'
+    });
+
+    // Verify the journeys navigation is completed
+    testHelpers.verifyNavBarButtonStatus({
+        context,
+        buttonText: 'journeys',
+        buttonStatus: 'completed',
+        isDisabled: false
+    });
 };
 
 /********** Tests end section **********/
